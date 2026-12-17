@@ -2,6 +2,7 @@
 
 import { LoadError } from "@/components/common/load-error";
 import { AdminDashboard } from "@/components/dashboard/admin-dashboard";
+import { DevDashboard } from "@/components/dashboard/dev-dashboard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDashboard } from "@/hooks/dashboard/use-dashboard-queries";
 
@@ -12,7 +13,11 @@ export function DashboardScreen() {
   if (error && !data)
     return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data) return <DashboardSkeleton />;
-  return data.scope === "team" ? <AdminDashboard data={data} /> : null;
+  return data.scope === "team" ? (
+    <AdminDashboard data={data} />
+  ) : (
+    <DevDashboard data={data} />
+  );
 }
 
 function DashboardSkeleton() {
