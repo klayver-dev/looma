@@ -30,7 +30,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (signedOut) {
-      const path = `${pathname}${window.location.search}`;
+      // O Google devolve a falha no endereço inicial, e quem mostra é a entrada.
+      const { search } = window.location;
+      if (new URLSearchParams(search).has("loginError")) {
+        router.replace(`${ROUTES.login}${search}`);
+        return;
+      }
+      const path = `${pathname}${search}`;
       const query = path === "/" ? "" : `?voltar=${encodeURIComponent(path)}`;
       router.replace(`${ROUTES.login}${query}`);
     } else if (noTeam) router.replace(ROUTES.noTeam);
