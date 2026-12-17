@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageBody, PageHeader } from "@/components/layout/page-header";
-import { EmptyState } from "@/components/ui/panel";
+import { TeamScreen } from "@/components/team/team-screen";
 
 export const metadata: Metadata = { title: "Time" };
 
@@ -10,7 +10,7 @@ export default function TeamPage() {
     <>
       <PageHeader title="Time" />
       <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
+        <TeamScreen />
       </PageBody>
     </>
   );
