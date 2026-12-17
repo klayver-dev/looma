@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
+import { DeliveriesScreen } from "@/components/deliveries/deliveries-screen";
 import { PageBody, PageHeader } from "@/components/layout/page-header";
-import { EmptyState } from "@/components/ui/panel";
 
 export const metadata: Metadata = { title: "PRs" };
 
@@ -10,7 +10,7 @@ export default function PullRequestsPage() {
     <>
       <PageHeader title="PRs" />
       <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
+        <DeliveriesScreen />
       </PageBody>
     </>
   );

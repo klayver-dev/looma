@@ -479,7 +479,7 @@ export const reportRoutes: ExampleRoute[] = [
   route("GET", "/deliveries", "member", ({ db, me, query }) => {
     const day = query.get("day");
     const rows = visibleDeliveries(db, me).filter(
-      (task) => !day || toDay(task.completedAt) === day,
+      (task) => !day || toDay(task.completedAt) <= day,
     );
     const page = byCursor(rows, query, ({ number }) => String(number));
     return ok({
@@ -488,8 +488,8 @@ export const reportRoutes: ExampleRoute[] = [
     });
   }),
 
-  route("GET", "/deliveries/days", "member", ({ db, me, query }) => {
-    const month = query.get("month") ?? "";
+  route("GET", "/deliveries/days", "member", ({ db, me, query, now }) => {
+    const month = query.get("month") ?? toDay(now).slice(0, 7);
     const days = visibleDeliveries(db, me)
       .map((task) => toDay(task.completedAt))
       .filter((day) => day.startsWith(month));
