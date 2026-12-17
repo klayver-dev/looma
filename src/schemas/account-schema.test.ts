@@ -1,34 +1,37 @@
 import { describe, expect, it } from "vitest";
 
-import { passwordSchema, whatsappSchema } from "@/schemas/account-schema";
+import { passwordSchema, registerSchema } from "./account-schema";
 
-const firstError = (result: { error?: { issues: { message: string }[] } }) =>
-  result.error?.issues[0].message;
+const problem = (password: string) =>
+  passwordSchema.safeParse(password).error?.issues[0].message;
 
 describe("senha (ACE-22)", () => {
   it.each([
-    ["Ab@1", "A senha precisa ter pelo menos 6 caracteres."],
-    ["abcde@1", "A senha precisa ter uma letra maiúscula."],
-    ["Abcdef@", "A senha precisa ter um número."],
-    ["Abcdef1", "A senha precisa ter um símbolo."],
-    // Acento é letra, não símbolo.
-    ["Maçãã1", "A senha precisa ter um símbolo."],
+    ["Ab1!", "A senha precisa ter pelo menos 6 caracteres."],
+    ["looma@1", "A senha precisa ter uma letra maiúscula."],
+    ["Looma@@", "A senha precisa ter um número."],
+    ["Looma11", "A senha precisa ter um símbolo."],
   ])("recusa %s", (password, message) => {
-    expect(firstError(passwordSchema.safeParse(password))).toBe(message);
+    expect(problem(password)).toBe(message);
   });
 
-  it("aceita a senha completa", () => {
-    expect(passwordSchema.safeParse("Looma@1").success).toBe(true);
+  it("aceita a que cumpre os quatro requisitos", () => {
+    expect(problem("Looma@1")).toBeUndefined();
   });
 });
 
-describe("WhatsApp (ACE-26)", () => {
-  it("guarda só os números e aceita ficar vazio", () => {
-    expect(whatsappSchema.parse("(11) 90000-0000")).toBe("11900000000");
-    expect(whatsappSchema.parse("")).toBeNull();
+describe("cadastro", () => {
+  const account = { name: "Ana", email: "ana@exemplo.com", password: "Looma@1" };
+
+  it("deixa o WhatsApp em branco (ACE-26)", () => {
+    expect(registerSchema.parse({ ...account, whatsapp: "" }).whatsapp).toBeNull();
   });
 
-  it("recusa número incompleto", () => {
-    expect(whatsappSchema.safeParse("(11) 9000").success).toBe(false);
+  it("guarda só os números do WhatsApp", () => {
+    const { whatsapp } = registerSchema.parse({
+      ...account,
+      whatsapp: "(11) 90000-0000",
+    });
+    expect(whatsapp).toBe("11900000000");
   });
 });

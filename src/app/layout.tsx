@@ -3,6 +3,7 @@ import { Geist_Mono, Inter } from "next/font/google";
 
 import { InlineScript } from "@/components/common/inline-script";
 import { PwaNotices } from "@/components/common/pwa-notices";
+import { Toaster } from "@/components/ui/toaster";
 import appInfo from "@/lib/pwa/app-info.json";
 import { QueryProvider } from "@/lib/query/query-provider";
 import { themeScript } from "@/lib/theme/theme";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <QueryProvider>{children}</QueryProvider>
         <PwaNotices />
+        <Toaster />
       </body>
     </html>
   );

@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --animate-float: float 7s ease-in-out infinite alternate;
   /* Cores do Figma, quadro Fundação. */
   --color-brand: var(--brand);
   --color-brand-light: var(--brand-light);
@@ -252,5 +253,27 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@keyframes float {
+  to {
+    translate: 0 -8px;
+  }
+}
+
+/* Painel da marca nas telas de acesso, sempre escuro. */
+@utility brand-backdrop {
+  background: linear-gradient(#3a1c0e, #0d0b0a 75%);
+
+  @media (width >= 64rem) {
+    background: radial-gradient(
+      115% 88% at 50% 100%,
+      #0d0b0a 42%,
+      #1c0f09 58%,
+      #43200f 76%,
+      #793b1a 91%,
+      #97522c 100%
+    );
   }
 }

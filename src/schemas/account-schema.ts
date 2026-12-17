@@ -12,15 +12,34 @@ export const emailSchema = z
   .max(254, "Digite um e-mail válido.")
   .regex(/^\S+@\S+\.\S+$/, "Digite um e-mail válido.");
 
-/** ACE-22 */
-export const passwordSchema = z
-  .string()
-  .min(6, "A senha precisa ter pelo menos 6 caracteres.")
-  .max(128, "A senha passa de 128 caracteres.")
-  .regex(/\p{Lu}/u, "A senha precisa ter uma letra maiúscula.")
-  .regex(/\d/, "A senha precisa ter um número.")
-  .regex(/[^\p{L}\d\s]/u, "A senha precisa ter um símbolo.");
+/** O que toda senha precisa ter (ACE-22). */
+export const PASSWORD_RULES = [
+  {
+    label: "6 caracteres",
+    pattern: /^[\s\S]{6,}$/,
+    message: "A senha precisa ter pelo menos 6 caracteres.",
+  },
+  {
+    label: "Letra maiúscula",
+    pattern: /\p{Lu}/u,
+    message: "A senha precisa ter uma letra maiúscula.",
+  },
+  {
+    label: "Número",
+    pattern: /\d/,
+    message: "A senha precisa ter um número.",
+  },
+  {
+    label: "Símbolo",
+    pattern: /[^\p{L}\d\s]/u,
+    message: "A senha precisa ter um símbolo.",
+  },
+] as const;
 
+export const passwordSchema = PASSWORD_RULES.reduce(
+  (schema, { pattern, message }) => schema.regex(pattern, message),
+  z.string().max(128, "A senha passa de 128 caracteres."),
+);
 /** Opcional. Aceita a máscara do campo e devolve só os números, ou `null`. */
 export const whatsappSchema = z
   .string()

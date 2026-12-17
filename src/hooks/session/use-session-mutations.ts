@@ -29,6 +29,14 @@ export function useLogin() {
   });
 }
 
+export function useRegister() {
+  const replaceSession = useReplaceSession();
+  return useMutation({
+    mutationFn: sessionService.register,
+    onSuccess: replaceSession,
+  });
+}
+
 export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation({

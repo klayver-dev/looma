@@ -12,7 +12,7 @@ export function AppNotice({ title, children, actions }: AppNoticeProps) {
     <section
       role="status"
       aria-label={title}
-      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-sm flex-col gap-3 rounded-xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10"
+      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-md:bottom-[calc(84px+env(safe-area-inset-bottom))] flex max-w-sm flex-col gap-3 rounded-xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10"
     >
       <div className="flex flex-col gap-1">
         <h2 className="font-medium">{title}</h2>
