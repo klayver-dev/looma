@@ -85,3 +85,25 @@ export const newPasswordSchema = z
     path: ["confirmation"],
     message: "As duas senhas não são iguais.",
   });
+
+/** Troca da própria senha. Quem entra só com o Google não tem a atual (CFG-05). */
+export const passwordChangeSchema = (hasPassword: boolean) =>
+  z
+    .object({
+      currentPassword: z
+        .string()
+        .min(hasPassword ? 1 : 0, "Digite a senha atual."),
+      newPassword: passwordSchema,
+      confirmation: z.string(),
+    })
+    .refine(
+      (value) => !hasPassword || value.newPassword !== value.currentPassword,
+      {
+        path: ["newPassword"],
+        message: "A nova senha precisa ser diferente da atual.",
+      },
+    )
+    .refine((value) => value.newPassword === value.confirmation, {
+      path: ["confirmation"],
+      message: "As duas senhas não são iguais.",
+    });

@@ -10,6 +10,7 @@ export const ROUTES = {
   projects: "/projetos",
   project: (projectId: string) => `/projetos/${projectId}`,
   settings: "/configuracoes",
+  settingsPassword: "/configuracoes/senha",
   login: "/entrar",
   register: "/criar-conta",
   recovery: "/recuperar-senha",
