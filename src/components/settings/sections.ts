@@ -1,4 +1,5 @@
 import {
+  FlameIcon,
   LockKeyholeIcon,
   SparklesIcon,
   UserIcon,
@@ -35,5 +36,12 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     label: "Aparência",
     icon: SparklesIcon,
     keywords: "tema claro escuro menu tabela kanban lista cartões",
+  },
+  {
+    href: ROUTES.settingsStreak,
+    label: "Foguinho",
+    icon: FlameIcon,
+    keywords: "meta sequência ranking dia semana tarefas feriados férias folgas",
+    adminOnly: true,
   },
 ];
