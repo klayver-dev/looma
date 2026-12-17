@@ -14,6 +14,7 @@ import type {
 } from "@/types/api";
 import { toDay } from "@/utils/dates";
 import { formatDuration } from "@/utils/duration";
+import { inListOrder } from "@/utils/status-order";
 import { normalize } from "@/utils/text";
 
 import type { DbPerson, DbTask, ExampleDb } from "./example-db.mock";
@@ -142,8 +143,23 @@ function filterTasks(
   return applyConditions(rows, query, taskColumns(db));
 }
 
+/** TEL-25 vale dentro de cada status, e as concluídas vêm da mais nova. */
+const standardOrder = (db: ExampleDb) => {
+  const position = new Map(
+    inListOrder(db.statuses, (status) => status).map(({ id }, index) => [
+      id,
+      index,
+    ]),
+  );
+  return (a: DbTask, b: DbTask) =>
+    (position.get(a.statusId) ?? 0) - (position.get(b.statusId) ?? 0) ||
+    (b.completedAt ?? "").localeCompare(a.completedAt ?? "") ||
+    byUrgency(a, b) ||
+    a.number - b.number;
+};
+
 const sortTasks = (db: ExampleDb, rows: DbTask[], query: URLSearchParams) =>
-  applySort(rows, query, taskColumns(db), byUrgency);
+  applySort(rows, query, taskColumns(db), standardOrder(db));
 
 /** Rota de uma ação da tarefa: confere se a pessoa pode antes de fazer. */
 function action(

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { PageBody, PageHeader } from "@/components/layout/page-header";
 import { CreateTaskButton } from "@/components/tasks/create-task-button";
-import { EmptyState } from "@/components/ui/panel";
+import { TasksScreen } from "@/components/tasks/tasks-screen";
 
 export const metadata: Metadata = { title: "Tarefas" };
 
@@ -13,7 +13,7 @@ export default function TasksPage() {
         <CreateTaskButton />
       </PageHeader>
       <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
+        <TasksScreen />
       </PageBody>
     </>
   );

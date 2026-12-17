@@ -76,7 +76,7 @@ export function ConditionFilter({
         return (
           <div
             key={key}
-            className="grid grid-cols-[70px_minmax(120px,200px)_minmax(110px,160px)_minmax(120px,260px)_38px] items-center gap-2 @max-[760px]:grid-cols-[1fr_38px] @max-[760px]:border-b @max-[760px]:border-line @max-[760px]:pb-2.5"
+            className="grid grid-cols-[86px_minmax(120px,200px)_minmax(110px,160px)_minmax(120px,260px)_38px] items-center gap-2 @max-[760px]:grid-cols-[1fr_38px] @max-[760px]:border-b @max-[760px]:border-line @max-[760px]:pb-2.5"
           >
             <div className="text-ink-soft @max-[760px]:col-span-2 @max-[760px]:max-w-24">
               {index === 1 ? (

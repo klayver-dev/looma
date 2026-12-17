@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <SessionProvider me={me}>
-      <div className="flex min-h-dvh">
+      <div className="flex min-h-dvh" data-density={me.preferences.tableDensity}>
         <Sidebar />
         <main className="@container flex min-w-0 flex-1 flex-col max-md:pb-[84px]">
           {children}

@@ -1,11 +1,28 @@
 import { apiClient } from "@/services/api/api-client";
-import type { StatusCount } from "@/types/api";
-import type { TaskFilters } from "@/types/task-filters";
+import type { StatusCount, TaskListItem } from "@/types/api";
+import type { Page } from "@/types/pagination";
+import type { TaskFilters, TaskListQuery } from "@/types/task-filters";
 
 export const tasksService = {
+  async list(query: TaskListQuery): Promise<Page<TaskListItem>> {
+    const { data } = await apiClient.get<Page<TaskListItem>>("/tasks", {
+      params: query,
+    });
+    return data;
+  },
+
   async counts(filters: TaskFilters): Promise<StatusCount[]> {
     const { data } = await apiClient.get<StatusCount[]>("/tasks/counts", {
       params: filters,
+    });
+    return data;
+  },
+
+  /** Planilha com os filtros atuais e todas as páginas (VIS-14). */
+  async exportSheet(query: TaskListQuery): Promise<Blob> {
+    const { data } = await apiClient.get<Blob>("/tasks/export", {
+      params: { ...query, page: undefined, pageSize: undefined },
+      responseType: "blob",
     });
     return data;
   },
