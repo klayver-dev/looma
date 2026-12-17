@@ -14,7 +14,7 @@ Com ele, o exemplo nem é carregado. Quando a integração terminar, apague a pa
 
 ## Como usar
 
-- O exemplo abre com o Admin 1. Dá para trocar de pessoa no menu da conta.
+- O exemplo abre com o Admin 1. Dá para trocar de pessoa em "Ver como", no fim do menu.
 - As contas são `admin@exemplo.com`, `dev1@exemplo.com`, `dev2@exemplo.com`, `dev3@exemplo.com` e `joana@exemplo.com` (sem time). A senha de todas é `Looma@1`.
 - O código para recuperar a senha é sempre `123456`. Nada é enviado.
 - As datas do Figma são deslocadas para hoje, para os períodos sempre terem o que mostrar.

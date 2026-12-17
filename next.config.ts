@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // As telas só aparecem depois de conferir a sessão na API, no navegador.
+    // O aviso automático do Next não tem como ver o que vem depois disso.
+    instantInsights: { validationLevel: "manual-warning" },
+  },
   reactCompiler: true,
   async headers() {
     return [
