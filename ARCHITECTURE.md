@@ -233,9 +233,9 @@ Antes de encerrar uma implementação:
 
 | Tecnologia | Situação |
 | --- | --- |
-| TypeScript, ESLint, TanStack Query, Zod, React Hook Form | instaladas |
-| Axios, Prettier | fazem parte do padrão, mas não estão instaladas |
-| Zustand | instalada, sem uso no código |
+| TypeScript, ESLint, Prettier, Axios, TanStack Query, Zod, React Hook Form | instaladas |
+
+O Zustand foi removido em 16/12/2026: o estado global usa Context API.
 
 ### Backend
 
@@ -247,6 +247,15 @@ Decidido em 16/12/2026: o backend é uma **API separada**, fora deste projeto. E
 - O contrato está em [docs/api](docs/api/README.md), aprovado em 16/12/2026. Services, mocks e tipos seguem o `openapi.json`. Mudança começa por ele.
 - O login fica em cookie protegido, criado pela API. O código da página não lê nem guarda token.
 - Não criar rota de API nem Server Action no Next.js para fazer o papel do backend. Se surgir um motivo técnico, como guardar a sessão em cookie seguro, pergunte antes.
+
+### Telas e componentes
+
+Decidido em 16/12/2026:
+
+- O Figma está validado e manda nas telas. Se uma regra disser algo diferente do desenho, vale o Figma, e a diferença é avisada.
+- As regras com origem "Proposta" podem ser seguidas nas telas, sem perguntar uma por uma.
+- Componente de um assunto só fica em `components/<assunto>/`, como `components/tasks/`. Em `common/` fica o que mais de um assunto usa.
+- As tarefas de implementação estão em [task/](task/README.md).
 
 ### PWA
 
@@ -273,7 +282,4 @@ Nenhuma destas deve ser decidida sem perguntar.
 
 | Nº | Dúvida | Alternativas | Recomendação |
 | --- | --- | --- | --- |
-| 2 | O que fazer com o Zustand? O padrão é Context API, mas ele está instalado e sem uso. | remover; manter para um caso específico | remover, para não haver dois jeitos de guardar estado global |
-| 3 | Onde ficam os componentes de um domínio, como o cartão de tarefa? | `components/<domínio>/`; `components/common/` | `components/<domínio>/`, para `common/` não virar depósito |
-| 4 | Instalar Axios e Prettier agora? | agora; quando forem usados | os dois agora, já que a API é separada |
 | 5 | Com qual tecnologia a API será feita, e em qual repositório? | a definir | decidir depois do contrato, que não depende disso |
