@@ -6,7 +6,7 @@ import {
   isComplete,
   newCondition,
   parseCondition,
-  serializeCondition,
+  serializeCondition, toApiCondition,
 } from "./table-conditions";
 
 const FIELDS: TableField[] = [
@@ -34,4 +34,20 @@ describe("condições da tabela (VIS-12)", () => {
       expect(parseCondition(text, FIELDS)).toBeNull();
     },
   );
+});
+
+describe("toApiCondition", () => {
+  const fields = [
+    { id: "seconds", label: "Tempo", type: "number", scale: 3600 },
+    { id: "points", label: "SP", type: "number" },
+  ] as const;
+
+  it.each([
+    ["seconds", "seconds:gt:9000"],
+    ["points", "points:gt:2.5"],
+  ])("converte o número de %s para a unidade da API", (field, expected) => {
+    expect(
+      toApiCondition({ field, operator: "gt", value: "2.5" }, fields),
+    ).toBe(expected);
+  });
 });

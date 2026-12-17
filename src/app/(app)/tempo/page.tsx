@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
-import { PageBody, PageHeader } from "@/components/layout/page-header";
-import { EmptyState } from "@/components/ui/panel";
+import { PageBody } from "@/components/layout/page-header";
+import { TimeHeader, TimeScreen } from "@/components/time/time-screen";
 
 export const metadata: Metadata = { title: "Tempo" };
 
 export default function TimePage() {
   return (
     <>
-      <PageHeader title="Tempo" />
+      <TimeHeader />
       <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
+        <TimeScreen />
       </PageBody>
     </>
   );

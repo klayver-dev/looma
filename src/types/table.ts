@@ -12,6 +12,8 @@ export interface TableField {
   options?: readonly { value: string; label: string }[];
   /** Exemplo de valor, como "Em horas". */
   placeholder?: string;
+  /** Por quanto multiplicar o número digitado. Horas viram segundos com 3600. */
+  scale?: number;
 }
 
 export interface TableCondition {

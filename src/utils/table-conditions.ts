@@ -36,6 +36,22 @@ export function serializeCondition(condition: TableCondition): string {
   return `${condition.field}:${condition.operator}:${value}`;
 }
 
+/** A condição como a API espera, com o número na unidade dela. */
+export function toApiCondition(
+  condition: TableCondition,
+  fields: readonly TableField[],
+): string {
+  const scale = fields.find(({ id }) => id === condition.field)?.scale;
+  return serializeCondition(
+    scale
+      ? {
+          ...condition,
+          value: String(Math.round(Number(condition.value) * scale)),
+        }
+      : condition,
+  );
+}
+
 /** Lê a condição do endereço. Um link antigo ou errado é ignorado. */
 export function parseCondition(
   text: string,
