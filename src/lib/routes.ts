@@ -12,6 +12,7 @@ export const ROUTES = {
   settings: "/configuracoes",
   settingsPassword: "/configuracoes/senha",
   settingsAppearance: "/configuracoes/aparencia",
+  settingsInstall: "/configuracoes/instalar",
   settingsStreak: "/configuracoes/foguinho",
   settingsStatuses: "/configuracoes/status",
   settingsIntegrations: "/configuracoes/integracoes",

@@ -1,4 +1,5 @@
 import {
+  DownloadIcon,
   FlameIcon,
   LockKeyholeIcon,
   PlugIcon,
@@ -38,6 +39,12 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     label: "Aparência",
     icon: SparklesIcon,
     keywords: "tema claro escuro menu tabela kanban lista cartões",
+  },
+  {
+    href: ROUTES.settingsInstall,
+    label: "Instalar",
+    icon: DownloadIcon,
+    keywords: "aplicativo app celular computador tela inicial baixar",
   },
   {
     href: ROUTES.settingsStreak,
