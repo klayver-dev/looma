@@ -1,5 +1,5 @@
 import { apiClient } from "@/services/api/api-client";
-import type { Candidate, Member, MemberStats } from "@/types/api";
+import type { Candidate, Invitation, Member, MemberStats } from "@/types/api";
 import type { MemberStatsQuery } from "@/types/member-stats-query";
 import type { Page } from "@/types/pagination";
 
@@ -37,5 +37,22 @@ export const teamService = {
       params: { search: search || undefined, pageSize: 100 },
     });
     return data;
+  },
+
+  /** Convida pelo e-mail quem já se cadastrou (ACE-04). */
+  async invite(email: string): Promise<Invitation> {
+    const { data } = await apiClient.post<Invitation>("/team/invitations", {
+      email,
+    });
+    return data;
+  },
+
+  async cancelInvitation(invitationId: string): Promise<void> {
+    await apiClient.delete(`/team/invitations/${invitationId}`);
+  },
+
+  /** Apaga a conta de quem nunca esteve em um time (ACE-18 e ACE-19). */
+  async removeCandidate(personId: string): Promise<void> {
+    await apiClient.delete(`/team/candidates/${personId}`);
   },
 };
