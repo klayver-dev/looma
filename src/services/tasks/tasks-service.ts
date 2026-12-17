@@ -1,6 +1,11 @@
 import { apiClient } from "@/services/api/api-client";
-import type { StatusCount, Task, TaskListItem } from "@/types/api";
-import type { Page } from "@/types/pagination";
+import type {
+  HistoryEvent,
+  StatusCount,
+  Task,
+  TaskListItem,
+} from "@/types/api";
+import type { CursorPage, Page } from "@/types/pagination";
 import type { TaskFilters, TaskListQuery } from "@/types/task-filters";
 
 export const tasksService = {
@@ -24,6 +29,28 @@ export const tasksService = {
       params: { ...query, page: undefined, pageSize: undefined },
       responseType: "blob",
     });
+    return data;
+  },
+
+  async get(number: number): Promise<Task> {
+    const { data } = await apiClient.get<Task>(`/tasks/${number}`);
+    return data;
+  },
+
+  async history(
+    number: number,
+    cursor: string | null,
+  ): Promise<CursorPage<HistoryEvent>> {
+    const { data } = await apiClient.get<CursorPage<HistoryEvent>>(
+      `/tasks/${number}/history`,
+      { params: { cursor: cursor ?? undefined } },
+    );
+    return data;
+  },
+
+  /** Grava o nome da branch na primeira cópia (BRA-08). */
+  async saveBranch(number: number): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/branch`);
     return data;
   },
 

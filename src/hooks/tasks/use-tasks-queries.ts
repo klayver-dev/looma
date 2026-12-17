@@ -42,3 +42,20 @@ export function useTaskCounts(filters: TaskFilters) {
     placeholderData: keepPreviousData,
   });
 }
+
+export function useTask(number: number) {
+  return useQuery({
+    queryKey: tasksKeys.detail(number),
+    queryFn: () => tasksService.get(number),
+  });
+}
+
+/** O que aconteceu com a tarefa, do mais novo para o mais antigo (TEL-12). */
+export function useTaskHistory(number: number) {
+  return useInfiniteQuery({
+    queryKey: tasksKeys.history(number),
+    queryFn: ({ pageParam }) => tasksService.history(number, pageParam),
+    initialPageParam: null as string | null,
+    getNextPageParam: ({ nextCursor }) => nextCursor,
+  });
+}
