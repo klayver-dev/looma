@@ -1,4 +1,9 @@
-import { LockKeyholeIcon, UserIcon, type LucideIcon } from "lucide-react";
+import {
+  LockKeyholeIcon,
+  SparklesIcon,
+  UserIcon,
+  type LucideIcon,
+} from "lucide-react";
 
 import { ROUTES } from "@/lib/routes";
 
@@ -24,5 +29,11 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     label: "Senha",
     icon: LockKeyholeIcon,
     keywords: "segurança",
+  },
+  {
+    href: ROUTES.settingsAppearance,
+    label: "Aparência",
+    icon: SparklesIcon,
+    keywords: "tema claro escuro menu tabela kanban lista cartões",
   },
 ];
