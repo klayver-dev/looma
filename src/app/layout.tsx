@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 
+import { InlineScript } from "@/components/common/inline-script";
 import { PwaNotices } from "@/components/common/pwa-notices";
 import appInfo from "@/lib/pwa/app-info.json";
 import { themeScript } from "@/lib/theme/theme";
@@ -47,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <InlineScript html={themeScript} />
       </head>
       <body className="min-h-full flex flex-col">
         {children}
