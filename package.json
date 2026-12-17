@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "api:types": "node scripts/generate-api-types.mjs",
     "pwa:assets": "node scripts/generate-pwa-assets.mjs"
   },
   "dependencies": {

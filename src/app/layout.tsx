@@ -4,6 +4,7 @@ import { Geist_Mono, Inter } from "next/font/google";
 import { InlineScript } from "@/components/common/inline-script";
 import { PwaNotices } from "@/components/common/pwa-notices";
 import appInfo from "@/lib/pwa/app-info.json";
+import { QueryProvider } from "@/lib/query/query-provider";
 import { themeScript } from "@/lib/theme/theme";
 
 import "./globals.css";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <InlineScript html={themeScript} />
       </head>
       <body className="min-h-full flex flex-col">
-        {children}
+        <QueryProvider>{children}</QueryProvider>
         <PwaNotices />
       </body>
     </html>
