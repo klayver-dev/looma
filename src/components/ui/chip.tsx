@@ -15,7 +15,8 @@ const CHIP_STYLES = {
   brown: "border-tag-brown-border bg-tag-brown-bg text-tag-brown-text",
 };
 
-const DOT_STYLES = {
+/** Cor cheia de cada opção, para bolinhas e barras. */
+export const DOT_STYLES = {
   gray: "bg-gray",
   blue: "bg-blue",
   cyan: "bg-cyan",

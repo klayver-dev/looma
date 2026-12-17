@@ -10,7 +10,6 @@ import type {
   ProjectUpdateInput,
   Version,
 } from "@/types/api";
-import { toDay } from "@/utils/dates";
 import { normalize } from "@/utils/text";
 
 import {
@@ -347,7 +346,7 @@ export const projectRoutes: ExampleRoute[] = [
         ({ number }) => number === Number(params.version),
       ) ?? fail("NOT_FOUND");
     if (version.releasedAt) fail("ALREADY_RELEASED");
-    version.releasedAt = toDay(now);
+    version.releasedAt = new Date(now).toISOString();
     return ok(toVersion(db, project, version));
   }),
 ];

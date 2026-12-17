@@ -1,9 +1,11 @@
 import { apiClient } from "@/services/api/api-client";
 import type {
   Project,
+  ProjectAnalysis,
   ProjectInput,
   ProjectStats,
   ProjectUpdateInput,
+  Version,
 } from "@/types/api";
 import type { Page } from "@/types/pagination";
 import type { ProjectFilters, ProjectStatsQuery } from "@/types/project-filters";
@@ -46,6 +48,25 @@ export const projectsService = {
 
   async removeLogo(projectId: string): Promise<void> {
     await apiClient.delete(`/projects/${projectId}/logo`);
+  },
+
+  /** Entrega e pessoas do projeto, em uma versão ou em todas. */
+  async getAnalysis(
+    projectId: string,
+    version?: number,
+  ): Promise<ProjectAnalysis> {
+    const { data } = await apiClient.get<ProjectAnalysis>(
+      `/projects/${projectId}/analysis`,
+      { params: { version } },
+    );
+    return data;
+  },
+
+  async listVersions(projectId: string): Promise<Version[]> {
+    const { data } = await apiClient.get<Version[]>(
+      `/projects/${projectId}/versions`,
+    );
+    return data;
   },
 
   /** Andamento de cada projeto ativo. */
