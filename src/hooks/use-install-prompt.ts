@@ -2,20 +2,20 @@ import { useSyncExternalStore } from "react";
 
 import {
   dismissInstall,
-  getInstallMode,
+  getInstallState,
+  INITIAL_INSTALL_STATE,
   promptInstall,
   subscribeToInstall,
-  type InstallMode,
 } from "@/lib/pwa/install-store";
 
-const getServerMode = (): InstallMode => "hidden";
+const getServerState = () => INITIAL_INSTALL_STATE;
 
 export function useInstallPrompt() {
-  const mode = useSyncExternalStore(
+  const state = useSyncExternalStore(
     subscribeToInstall,
-    getInstallMode,
-    getServerMode,
+    getInstallState,
+    getServerState,
   );
 
-  return { mode, install: promptInstall, dismiss: dismissInstall };
+  return { ...state, install: promptInstall, dismiss: dismissInstall };
 }

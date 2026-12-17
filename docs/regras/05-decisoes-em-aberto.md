@@ -98,3 +98,4 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 79 | O primeiro login com o Google apaga a senha que a conta tinha. | 16/12/2026 |
 | 80 | O sistema é um PWA: dá para instalar no celular, e sem conexão aparece uma tela de aviso. | 16/12/2026 |
 | 81 | O Figma está validado e manda nas telas. As regras propostas podem ser seguidas. | 16/12/2026 |
+| 82 | Dá para instalar o Looma também em Configurações, para quem não quis na hora do convite. | 17/12/2026 |

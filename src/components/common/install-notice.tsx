@@ -1,15 +1,25 @@
 "use client";
 
-import { ShareIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 import { AppNotice } from "@/components/common/app-notice";
+import { IosInstallSteps } from "@/components/common/ios-install-steps";
 import { Button } from "@/components/ui/button";
 import { useInstallPrompt } from "@/hooks/use-install-prompt";
+import { ROUTES } from "@/lib/routes";
 
 export function InstallNotice() {
-  const { mode, install, dismiss } = useInstallPrompt();
+  const { invited } = useInstallPrompt();
+  return invited ? <InstallInvitation /> : null;
+}
 
-  if (mode === "hidden") return null;
+/** Separado porque o endereço só pode ser lido no navegador, depois do build. */
+function InstallInvitation() {
+  const { mode, install, dismiss } = useInstallPrompt();
+  const pathname = usePathname();
+
+  // A seção Instalar já mostra a mesma coisa.
+  if (pathname === ROUTES.settingsInstall) return null;
 
   if (mode === "ios") {
     return (
@@ -21,15 +31,7 @@ export function InstallNotice() {
           </Button>
         }
       >
-        <ol className="list-decimal space-y-1 pl-5">
-          <li>
-            Toque em Compartilhar{" "}
-            <ShareIcon className="inline size-4 align-text-bottom" aria-hidden />
-            . Se não aparecer, abra antes o menu •••.
-          </li>
-          <li>Escolha &quot;Adicionar à Tela de Início&quot;.</li>
-          <li>Toque em Adicionar.</li>
-        </ol>
+        <IosInstallSteps />
       </AppNotice>
     );
   }

@@ -135,8 +135,48 @@ test.describe("convite para instalar", () => {
     await expect(installNotice(page)).toBeHidden();
   });
 
+  test("dispensado, ainda dá para instalar em Configurações", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await offerInstall(page, "accepted");
+    await page.getByRole("button", { name: "Agora não" }).click();
+
+    await page.goto("/configuracoes/instalar");
+    const section = page.getByRole("group", { name: "Instalar o Looma" });
+    await expect(section).toContainText("Abra o menu do navegador");
+
+    await offerInstall(page, "accepted");
+    await expect(installNotice(page)).toBeHidden();
+    await section.getByRole("button", { name: "Instalar" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-prompted", "sim");
+    await expect(section).toContainText("já está instalado");
+  });
+
+  test("recusado na janela do navegador, Configurações mostra outro jeito", async ({
+    page,
+  }) => {
+    await page.goto("/configuracoes/instalar");
+    await offerInstall(page, "dismissed");
+    const section = page.getByRole("group", { name: "Instalar o Looma" });
+    await section.getByRole("button", { name: "Instalar" }).click();
+    await expect(section).toContainText("Abra o menu do navegador");
+  });
+
   test.describe("no iPhone", () => {
     test.use({ userAgent: IPHONE });
+
+    test("dispensado, os passos continuam em Configurações", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      await page.getByRole("button", { name: "Entendi" }).click();
+      await page.goto("/configuracoes/instalar");
+      await expect(
+        page.getByRole("group", { name: "Instalar o Looma" }),
+      ).toContainText("Adicionar à Tela de Início");
+      await expect(iosNotice(page)).toBeHidden();
+    });
 
     test("mostra os passos e lembra que foi dispensado", async ({ page }) => {
       await page.goto("/");

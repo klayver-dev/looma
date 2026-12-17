@@ -40,7 +40,7 @@ Valem para todas as telas.
 | CFG-04 | A nova senha segue o padrão de `ACE-22` e é diferente da atual. | Proposta |
 | CFG-05 | Quem entra só com o Google pode criar uma senha nessa mesma tela, sem informar a atual. | Proposta |
 | CFG-02 | Configurações tem também o perfil (nome, foto e WhatsApp) e o botão Sair. | Proposta |
-| CFG-06 | Configurações tem um menu próprio à esquerda, com as seções Meu perfil, Senha, Aparência, Foguinho, Status e Integrações, e uma busca. | Decidida |
+| CFG-06 | Configurações tem um menu próprio à esquerda, com as seções Meu perfil, Senha, Aparência, Instalar, Foguinho, Status e Integrações, e uma busca. | Decidida |
 | CFG-07 | O tema pode ser Claro, Escuro ou Igual ao computador. Quem nunca escolheu começa no Escuro. | Proposta |
 | CFG-08 | Em Aparência, a pessoa escolhe também se o menu fica recolhido, como a tela Tarefas abre e o espaço entre as linhas das tabelas. | Proposta |
 | CFG-09 | A mudança de aparência aparece na hora, mas só fica guardada ao salvar. Vale só para a própria pessoa. | Proposta |
@@ -49,6 +49,7 @@ Valem para todas as telas.
 | CFG-12 | A seção Foguinho guarda a meta (`RNK-10`) e vale para todo o time. Só o admin vê e muda. | Proposta |
 | CFG-11 | Só o admin vê a seção Integrações. | Proposta |
 | CFG-14 | A foto do perfil aceita PNG, JPG ou WebP, com até 2 MB. | Decidida |
+| CFG-15 | Quem não quis instalar o Looma na hora do convite pode instalar depois, em Configurações. | Decidida |
 
 ## Dashboard
 

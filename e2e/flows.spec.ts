@@ -187,6 +187,7 @@ test("nenhuma tela rola para o lado em 390 px", async ({ page }) => {
     "/configuracoes",
     "/configuracoes/senha",
     "/configuracoes/aparencia",
+    "/configuracoes/instalar",
     "/configuracoes/foguinho",
     "/configuracoes/status",
     "/configuracoes/integracoes",

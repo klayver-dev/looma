@@ -6,18 +6,32 @@ interface BeforeInstallPromptEvent extends Event {
   readonly userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-/** `prompt`: o navegador instala. `ios`: a pessoa instala pelo menu. */
-export type InstallMode = "hidden" | "prompt" | "ios";
+/**
+ * `prompt`: o navegador instala. `ios`: a pessoa instala pelo Compartilhar.
+ * `manual`: o navegador não ofereceu, então só dá pelo menu dele.
+ */
+export type InstallMode = "installed" | "prompt" | "ios" | "manual";
+
+export interface InstallState {
+  mode: InstallMode;
+  /** O convite que aparece sozinho. Dispensado, ele some e o `mode` fica. */
+  invited: boolean;
+}
 
 const DISMISSED_KEY = "looma:install-dismissed-at";
 const DISMISSED_FOR = 30 * 24 * 60 * 60 * 1000;
 
-let mode: InstallMode = "hidden";
+export const INITIAL_INSTALL_STATE: InstallState = {
+  mode: "manual",
+  invited: false,
+};
+
+let state = INITIAL_INSTALL_STATE;
 let promptEvent: BeforeInstallPromptEvent | null = null;
 const listeners = new Set<() => void>();
 
-function setMode(next: InstallMode) {
-  mode = next;
+function setState(next: InstallState) {
+  state = next;
   listeners.forEach((listener) => listener());
 }
 
@@ -47,7 +61,7 @@ function rememberDismissal() {
 
 export function dismissInstall() {
   rememberDismissal();
-  setMode("hidden");
+  setState({ ...state, invited: false });
 }
 
 export async function promptInstall() {
@@ -56,10 +70,14 @@ export async function promptInstall() {
 
   // O navegador só deixa usar cada evento uma vez.
   promptEvent = null;
-  setMode("hidden");
+  setState({ ...state, invited: false });
   await event.prompt();
   const { outcome } = await event.userChoice;
   if (outcome === "dismissed") rememberDismissal();
+  setState({
+    mode: outcome === "accepted" ? "installed" : "manual",
+    invited: false,
+  });
 }
 
 export function subscribeToInstall(listener: () => void) {
@@ -69,22 +87,24 @@ export function subscribeToInstall(listener: () => void) {
   };
 }
 
-export const getInstallMode = () => mode;
+export const getInstallState = () => state;
 
 // Escuta ao carregar o módulo, porque o evento pode vir antes da tela montar.
-if (typeof window !== "undefined" && !isInstalled()) {
+if (typeof window !== "undefined" && isInstalled()) {
+  state = { mode: "installed", invited: false };
+} else if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (event) => {
     // Evita a barra do navegador, que apareceria junto com o nosso convite.
     event.preventDefault();
-    if (wasDismissed()) return;
+    // Mesmo dispensado, o evento fica guardado para Configurações (CFG-15).
     promptEvent = event as BeforeInstallPromptEvent;
-    setMode("prompt");
+    setState({ mode: "prompt", invited: !wasDismissed() });
   });
 
   window.addEventListener("appinstalled", () => {
     promptEvent = null;
-    setMode("hidden");
+    setState({ mode: "installed", invited: false });
   });
 
-  if (isIosDevice(navigator) && !wasDismissed()) mode = "ios";
+  if (isIosDevice(navigator)) state = { mode: "ios", invited: !wasDismissed() };
 }
