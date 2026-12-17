@@ -27,3 +27,9 @@ export const projectSchema = z.object({
 export const versionSchema = z.object({
   changes: z.enum(["visual", "features", "visual_and_features"]),
 });
+
+/** No formulário, projeto que não é pessoal precisa de um cliente (PRJ-02). */
+export const projectFormSchema = projectSchema.refine(
+  ({ personal, clientId }) => personal || Boolean(clientId),
+  { path: ["clientId"], message: "Escolha o cliente." },
+);

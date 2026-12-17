@@ -24,3 +24,10 @@ export function useProjectStats(query: ProjectStatsQuery) {
     placeholderData: keepPreviousData,
   });
 }
+
+export function useProject(projectId: string) {
+  return useQuery({
+    queryKey: projectsKeys.detail(projectId),
+    queryFn: () => projectsService.get(projectId),
+  });
+}

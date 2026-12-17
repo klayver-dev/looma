@@ -64,17 +64,6 @@ export const taskFormSchema = (needsPoints: (projectId: string) => boolean) =>
       });
   });
 
-export const DESCRIPTION_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
-const DESCRIPTION_IMAGE_LIMIT = 10 * 1024 * 1024;
-
-/** TAR-16. Devolve a mensagem do problema, ou `null` se a imagem serve. */
-export function imageProblem({ type, size }: Pick<File, "type" | "size">) {
-  if (!DESCRIPTION_IMAGE_TYPES.includes(type))
-    return "A imagem precisa ser PNG, JPG ou WebP.";
-  if (size > DESCRIPTION_IMAGE_LIMIT) return "A imagem passa de 10 MB.";
-  return null;
-}
-
 /** PRL-03 */
 export const pullRequestUrlSchema = z
   .string()
