@@ -1,6 +1,7 @@
-import type { ProjectFilters } from "@/types/project-filters";
+import type { ProjectFilters, ProjectStatsQuery } from "@/types/project-filters";
 
 export const projectsKeys = {
   all: ["projects"] as const,
   list: (filters: ProjectFilters) => ["projects", "list", filters] as const,
+  stats: (query: ProjectStatsQuery) => ["projects", "stats", query] as const,
 };
