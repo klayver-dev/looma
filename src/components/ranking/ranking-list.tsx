@@ -2,35 +2,40 @@
 
 import { useState } from "react";
 
+import { Flame } from "@/components/common/flame";
 import { PersonAvatar } from "@/components/common/person-avatar";
 import { RankingTasks } from "@/components/ranking/ranking-tasks";
 import { Panel } from "@/components/ui/panel";
-import type { RankingEntry } from "@/types/api";
+import type { RankingEntry, StreakGoal } from "@/types/api";
 import type { DayRange } from "@/types/period";
+import { streakText } from "@/utils/streak";
 import { plural } from "@/utils/text";
 
 interface RankingListProps {
   entries: readonly RankingEntry[];
   range: DayRange;
+  goal: StreakGoal;
 }
 
 /** Quem ficou fora do pódio. Cada linha abre as tarefas da pessoa. */
-export function RankingList({ entries, range }: RankingListProps) {
+export function RankingList({ entries, range, goal }: RankingListProps) {
   return (
     <Panel className="overflow-hidden">
       {entries.map((entry) => (
-        <RankingRow key={entry.person.id} entry={entry} range={range} />
+        <RankingRow key={entry.person.id} entry={entry} range={range} goal={goal} />
       ))}
     </Panel>
   );
 }
 
 function RankingRow({
-  entry: { person, position, points, completedTasks },
+  entry: { person, position, points, completedTasks, streak },
   range,
+  goal,
 }: {
   entry: RankingEntry;
   range: DayRange;
+  goal: StreakGoal;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -50,6 +55,15 @@ function RankingRow({
             {plural(completedTasks, "tarefa", "tarefas")}
           </small>
         </span>
+        {streak > 1 && (
+          <span
+            title={`${streakText(streak, goal)} com a meta feita`}
+            className="flex items-center gap-[3px]"
+          >
+            <Flame />
+            <b className="font-semibold tabular-nums">{streak}</b>
+          </span>
+        )}
         <span className="text-lg font-semibold whitespace-nowrap tabular-nums">
           {points} pts
         </span>

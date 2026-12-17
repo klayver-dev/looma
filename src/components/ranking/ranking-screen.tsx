@@ -7,6 +7,7 @@ import { PeriodFilter } from "@/components/common/period-filter";
 import { Podium } from "@/components/ranking/podium";
 import { RankingList } from "@/components/ranking/ranking-list";
 import { RankingTasks } from "@/components/ranking/ranking-tasks";
+import { StreakPanel } from "@/components/ranking/streak-panel";
 import { EmptyState, Panel } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRanking } from "@/hooks/ranking/use-ranking-queries";
@@ -55,13 +56,14 @@ export function RankingScreen() {
             key={`${data.period.from} ${data.period.to}`}
             ranking={data}
           />
+          <StreakPanel ranking={data} />
         </div>
       )}
     </>
   );
 }
 
-function Standings({ ranking: { entries, period } }: { ranking: Ranking }) {
+function Standings({ ranking: { entries, period, me } }: { ranking: Ranking }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const podium = entries.filter(({ points }) => points > 0).slice(0, 3);
   const others = entries.filter((entry) => !podium.includes(entry));
@@ -88,7 +90,9 @@ function Standings({ ranking: { entries, period } }: { ranking: Ranking }) {
           <RankingTasks personId={open.person.id} range={period} />
         </Panel>
       )}
-      {others.length > 0 && <RankingList entries={others} range={period} />}
+      {others.length > 0 && (
+        <RankingList entries={others} range={period} goal={me.streakGoal} />
+      )}
       <p className="mt-3 text-ink-soft">
         Clique em uma pessoa para ver as tarefas que deram os pontos.
       </p>
