@@ -11,9 +11,7 @@ import {
   type Inline,
   type List,
 } from "@/utils/markdown";
-
-/** Só abre imagem guardada na própria API, nunca de outro site. */
-const OWN_FILE = /^(?:https?:\/\/[^/]+)?\/v1\/files\/([\w-]+)$/;
+import { storedFileId } from "@/utils/stored-file";
 
 /** Mostra a descrição formatada (TAR-15). */
 export function Markdown({
@@ -130,7 +128,7 @@ function InlineText({ parts }: { parts: Inline[] }) {
           </ExternalLink>
         );
       case "image": {
-        const id = OWN_FILE.exec(part.url)?.[1];
+        const id = storedFileId(part.url);
         return id ? (
           <StoredImage key={index} id={id} alt={part.text} />
         ) : (
@@ -161,7 +159,8 @@ export function ExternalLink({
   );
 }
 
-function StoredImage({ id, alt }: { id: string; alt: string }) {
+/** Imagem guardada na API. */
+export function StoredImage({ id, alt }: { id: string; alt: string }) {
   const { data: url, isError } = useImage(id);
   if (isError)
     return <span className="text-ink-soft">A imagem não abriu.</span>;

@@ -59,3 +59,13 @@ export function useTaskHistory(number: number) {
     getNextPageParam: ({ nextCursor }) => nextCursor,
   });
 }
+
+/** Número provável da próxima tarefa, para a prévia da branch (BRA-15). */
+export function useNextNumber(enabled: boolean) {
+  return useQuery({
+    queryKey: tasksKeys.nextNumber,
+    queryFn: tasksService.nextNumber,
+    staleTime: 0,
+    enabled,
+  });
+}

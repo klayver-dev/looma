@@ -2,6 +2,7 @@ import type { TaskFilters, TaskListQuery } from "@/types/task-filters";
 
 export const tasksKeys = {
   all: ["tasks"] as const,
+  nextNumber: ["tasks", "next-number"] as const,
   detail: (number: number) => ["tasks", "detail", number] as const,
   history: (number: number) => ["tasks", "history", number] as const,
   list: (query: TaskListQuery) => ["tasks", "list", query] as const,

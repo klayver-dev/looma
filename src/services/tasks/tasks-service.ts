@@ -1,9 +1,12 @@
 import { apiClient } from "@/services/api/api-client";
 import type {
   HistoryEvent,
+  NextNumber,
   StatusCount,
   Task,
+  TaskInput,
   TaskListItem,
+  TaskUpdateInput,
 } from "@/types/api";
 import type { CursorPage, Page } from "@/types/pagination";
 import type { TaskFilters, TaskListQuery } from "@/types/task-filters";
@@ -34,6 +37,22 @@ export const tasksService = {
 
   async get(number: number): Promise<Task> {
     const { data } = await apiClient.get<Task>(`/tasks/${number}`);
+    return data;
+  },
+
+  /** Número provável da próxima tarefa (BRA-15). */
+  async nextNumber(): Promise<NextNumber> {
+    const { data } = await apiClient.get<NextNumber>("/tasks/next-number");
+    return data;
+  },
+
+  async create(input: TaskInput): Promise<Task> {
+    const { data } = await apiClient.post<Task>("/tasks", input);
+    return data;
+  },
+
+  async update(number: number, input: TaskUpdateInput): Promise<Task> {
+    const { data } = await apiClient.patch<Task>(`/tasks/${number}`, input);
     return data;
   },
 
