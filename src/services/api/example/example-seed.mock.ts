@@ -351,7 +351,7 @@ export function createSeed(now: number): ExampleDb {
         ownerId: null,
         archived: false,
         versions: [
-          { number: 1, changes: null, releasedAt: day("2026-12-14") },
+          { number: 1, changes: null, releasedAt: at("2026-12-14T15:00") },
           { number: 2, changes: "visual", releasedAt: null },
         ],
       },

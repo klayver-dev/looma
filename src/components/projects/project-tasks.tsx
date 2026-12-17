@@ -17,8 +17,7 @@ export function ProjectTasks({ projectId, version }: ProjectTasksProps) {
 
   return (
     <section>
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[15px] font-semibold">Tarefas</h2>
+      <div className="mb-3.5 flex justify-end">
         <TaskViewSwitch view={view} onChange={setView} />
       </div>
       <StatusTabs

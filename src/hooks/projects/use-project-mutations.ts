@@ -3,7 +3,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { projectsService } from "@/services/projects/projects-service";
-import type { ProjectInput, ProjectUpdateInput } from "@/types/api";
+import type {
+  ProjectInput,
+  ProjectUpdateInput,
+  VersionInput,
+} from "@/types/api";
 
 /** O nome e a logo aparecem nas tarefas, então tudo é buscado de novo. */
 function useProjectAction<Input, Result>(
@@ -31,4 +35,14 @@ export const useSaveLogo = () =>
       if (file) await projectsService.saveLogo(projectId, file);
       else await projectsService.removeLogo(projectId);
     },
+  );
+
+export const useCreateVersion = (projectId: string) =>
+  useProjectAction((input: VersionInput) =>
+    projectsService.createVersion(projectId, input),
+  );
+
+export const useReleaseVersion = (projectId: string) =>
+  useProjectAction((version: number) =>
+    projectsService.releaseVersion(projectId, version),
   );

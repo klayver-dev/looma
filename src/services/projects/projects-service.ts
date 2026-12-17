@@ -6,6 +6,7 @@ import type {
   ProjectStats,
   ProjectUpdateInput,
   Version,
+  VersionInput,
 } from "@/types/api";
 import type { Page } from "@/types/pagination";
 import type { ProjectFilters, ProjectStatsQuery } from "@/types/project-filters";
@@ -65,6 +66,25 @@ export const projectsService = {
   async listVersions(projectId: string): Promise<Version[]> {
     const { data } = await apiClient.get<Version[]>(
       `/projects/${projectId}/versions`,
+    );
+    return data;
+  },
+
+  async createVersion(
+    projectId: string,
+    input: VersionInput,
+  ): Promise<Version> {
+    const { data } = await apiClient.post<Version>(
+      `/projects/${projectId}/versions`,
+      input,
+    );
+    return data;
+  },
+
+  /** Marca como lançada e guarda a data (PRJ-16). */
+  async releaseVersion(projectId: string, version: number): Promise<Version> {
+    const { data } = await apiClient.post<Version>(
+      `/projects/${projectId}/versions/${version}/release`,
     );
     return data;
   },

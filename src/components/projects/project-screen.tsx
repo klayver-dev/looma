@@ -1,5 +1,6 @@
 "use client";
 
+import { GitBranchIcon, ListChecksIcon } from "lucide-react";
 import Link from "next/link";
 
 import { LoadError } from "@/components/common/load-error";
@@ -8,7 +9,9 @@ import { DeliveryPanel } from "@/components/projects/delivery-panel";
 import { ProjectPeople } from "@/components/projects/project-people";
 import { ProjectSummary } from "@/components/projects/project-summary";
 import { ProjectTasks } from "@/components/projects/project-tasks";
+import { VersionTimeline } from "@/components/projects/version-timeline";
 import { CreateTaskButton } from "@/components/tasks/create-task-button";
+import { Segmented } from "@/components/ui/segmented";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProjectView } from "@/hooks/projects/use-project-view";
 import {
@@ -19,10 +22,15 @@ import {
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/lib/routes";
 
+const TABS = [
+  { value: "tarefas", label: "Tarefas", icon: ListChecksIcon },
+  { value: "versoes", label: "Versões", icon: GitBranchIcon },
+] as const;
+
 /** Página do projeto. Só o admin vê (TEL-44 e TEL-47). */
 export function ProjectScreen({ projectId }: { projectId: string }) {
   const { data, error, refetch } = useProject(projectId);
-  const { version } = useProjectView();
+  const { version, tab, setTab } = useProjectView();
 
   return (
     <>
@@ -56,7 +64,18 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
           <>
             <ProjectSummary project={data} />
             <ProjectAnalysisPanels projectId={projectId} />
-            <ProjectTasks projectId={projectId} version={version} />
+            <Segmented
+              label="O que ver do projeto"
+              value={tab}
+              options={TABS}
+              onChange={setTab}
+              className="mb-4"
+            />
+            {tab === "versoes" ? (
+              <VersionTimeline project={data} />
+            ) : (
+              <ProjectTasks projectId={projectId} version={version} />
+            )}
           </>
         )}
       </PageBody>

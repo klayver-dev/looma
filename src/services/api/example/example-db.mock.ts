@@ -58,7 +58,7 @@ export interface DbProject {
   versions: {
     number: number;
     changes: VersionChanges | null;
-    releasedAt: Day | null;
+    releasedAt: string | null;
   }[];
 }
 
@@ -138,7 +138,7 @@ export interface ExampleDb {
 
 const STORAGE_KEY = "looma-exemplo";
 /** Aumente ao mudar o formato: os dados guardados são descartados. */
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 let current: ExampleDb | null = null;
 
