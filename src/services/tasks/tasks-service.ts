@@ -79,6 +79,18 @@ export const tasksService = {
     return data;
   },
 
+  async reject(number: number, reason: string): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/reject`, {
+      reason,
+    });
+    return data;
+  },
+
+  async resubmit(number: number): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/resubmit`);
+    return data;
+  },
+
   async start(number: number): Promise<Task> {
     const { data } = await apiClient.post<Task>(`/tasks/${number}/start`);
     return data;

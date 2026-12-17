@@ -27,6 +27,15 @@ export const useCreateTask = () =>
 export const useUpdateTask = (number: number) =>
   useTaskAction((input: TaskUpdateInput) => tasksService.update(number, input));
 
+export const useApproveTask = (number: number) =>
+  useTaskAction(() => tasksService.approve(number));
+
+export const useRejectTask = (number: number) =>
+  useTaskAction((reason: string) => tasksService.reject(number, reason));
+
+export const useResubmitTask = (number: number) =>
+  useTaskAction(() => tasksService.resubmit(number));
+
 export const useStartTask = (number: number) =>
   useTaskAction(() => tasksService.start(number));
 
