@@ -7,6 +7,7 @@ import { teamKeys } from "@/hooks/team/team-query-keys";
 import { errorMessage } from "@/services/api/api-error";
 import { teamService } from "@/services/team/team-service";
 import type { MemberStatsQuery } from "@/types/member-stats-query";
+import type { DayRange } from "@/types/period";
 import { downloadFile } from "@/utils/download-file";
 
 /** Pessoas do time. Com `active`, deixa de fora quem já saiu. */
@@ -24,6 +25,17 @@ export function useMemberStats(query: MemberStatsQuery) {
     queryKey: teamKeys.stats(query),
     queryFn: () => teamService.listStats(query),
     placeholderData: keepPreviousData,
+  });
+}
+
+/** Números da pessoa no período, ao lado da média do time (TEL-50 a TEL-54). */
+export function useMemberAnalysis(personId: string, range: DayRange) {
+  return useQuery({
+    queryKey: teamKeys.analysis(personId, range),
+    queryFn: () => teamService.getAnalysis(personId, range),
+    // Trocar o período mantém os números; trocar de pessoa, não.
+    placeholderData: (previous) =>
+      previous?.person.id === personId ? previous : undefined,
   });
 }
 

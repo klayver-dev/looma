@@ -1,23 +1,12 @@
 "use client";
 
-import { Columns3Icon, LayoutGridIcon, ListIcon } from "lucide-react";
-
 import { ApprovalNotice } from "@/components/tasks/approval-notice";
 import { PersonFilter } from "@/components/tasks/person-filter";
 import { StatusTabs } from "@/components/tasks/status-tabs";
 import { TaskFiltersBar } from "@/components/tasks/task-filters-bar";
-import { TaskGroups } from "@/components/tasks/task-groups";
-import { TaskKanban } from "@/components/tasks/task-kanban";
-import { TaskTable } from "@/components/tasks/task-table";
-import { Segmented } from "@/components/ui/segmented";
+import { TaskViews, TaskViewSwitch } from "@/components/tasks/task-views";
 import { useSession } from "@/contexts/session-context";
 import { useTaskFilters } from "@/hooks/tasks/use-task-filters";
-
-const VIEWS = [
-  { value: "list", label: "Lista", icon: ListIcon },
-  { value: "kanban", label: "Kanban", icon: Columns3Icon },
-  { value: "cards", label: "Cartões", icon: LayoutGridIcon },
-] as const;
 
 /** Tela Tarefas. Abre com as tarefas de todo mundo (TEL-04). */
 export function TasksScreen() {
@@ -48,13 +37,7 @@ export function TasksScreen() {
           filters={filters}
           onChange={(pessoa) => setFilter({ pessoa })}
         />
-        <Segmented
-          label="Como ver as tarefas"
-          value={view}
-          options={VIEWS}
-          onChange={setView}
-          compact
-        />
+        <TaskViewSwitch view={view} onChange={setView} />
       </div>
       <TaskFiltersBar values={values} onChange={setFilter} onClear={clear} />
       <StatusTabs
@@ -62,13 +45,12 @@ export function TasksScreen() {
         statusId={statusId}
         onChange={(status) => setFilter({ status })}
       />
-      {view === "list" ? (
-        <TaskTable query={{ ...filters, statusId }} isFiltered={isFiltered} />
-      ) : view === "cards" ? (
-        <TaskGroups filters={filters} statusId={statusId} />
-      ) : (
-        <TaskKanban filters={filters} statusId={statusId} />
-      )}
+      <TaskViews
+        view={view}
+        filters={filters}
+        statusId={statusId}
+        isFiltered={isFiltered}
+      />
     </>
   );
 }
