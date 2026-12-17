@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import {
+  ApprovalButtons,
+  RejectedTask,
+} from "@/components/tasks/approval-actions";
 import { FinishTaskModal } from "@/components/tasks/finish-task-modal";
 import { Button } from "@/components/ui/button";
 import { useStartTask } from "@/hooks/tasks/use-task-mutations";
@@ -16,6 +20,8 @@ export function TaskActions({ task }: { task: Task }) {
 
   return (
     <div className="mb-4 flex flex-col gap-2.5 empty:hidden">
+      {can("approve") && <ApprovalButtons number={task.number} />}
+      {task.status.function === "rejected" && <RejectedTask task={task} />}
       {can("start") && <StartButton number={task.number} />}
       {can("finish") && <FinishButton task={task} />}
     </div>
