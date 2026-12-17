@@ -116,8 +116,10 @@ function MemberSummary({
         <h2 className="text-lg font-semibold">{person.name}</h2>
         {stats && (
           <p className="text-ink-soft">
-            {stats.email} · Última entrega{" "}
-            {formatDaysAgo(stats.lastDeliveryAt, toDay(new Date()))}
+            {stats.email} ·{" "}
+            {stats.lastDeliveryAt
+              ? `Última entrega ${formatDaysAgo(stats.lastDeliveryAt, toDay(new Date()))}`
+              : "Ainda não entregou"}
           </p>
         )}
       </div>

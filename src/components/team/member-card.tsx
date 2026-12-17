@@ -48,7 +48,9 @@ export function MemberCard({ member }: { member: MemberStats }) {
           pontos no total
         </span>
         <span className="text-ink-soft">
-          Entregou {formatDaysAgo(member.lastDeliveryAt, toDay(new Date()))}
+          {member.lastDeliveryAt
+            ? `Entregou ${formatDaysAgo(member.lastDeliveryAt, toDay(new Date()))}`
+            : "Ainda não entregou"}
         </span>
       </span>
     </Link>

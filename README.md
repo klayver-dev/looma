@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Looma
 
-## Getting Started
+Sistema de tarefas do time: criação com aprovação do admin, tempo por tarefa, ranking por pontos, mural de PRs, projetos com versões e configurações. Roda no navegador e pode ser instalado no celular.
 
-First, run the development server:
+## Rodar
+
+Precisa do Node 20.9 ou mais novo.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Dados de exemplo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Sem o endereço da API, o Looma usa dados de exemplo, guardados no próprio navegador. O botão **Ver como**, no menu (no celular, em **Mais**), troca entre admin, dev e uma pessoa sem time. Para recomeçar do zero, apague os dados do site no navegador.
 
-## Learn More
+### API
 
-To learn more about Next.js, take a look at the following resources:
+Copie o `.env.example` para `.env.local` e preencha `NEXT_PUBLIC_API_URL` com o endereço da API, já com a versão. Com ele preenchido, os dados de exemplo deixam de ser usados. O contrato está em [docs/api](docs/api/README.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Comandos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Comando | Para quê |
+| --- | --- |
+| `npm run dev` | desenvolver |
+| `npm run build` | gerar a versão de produção, com o service worker |
+| `npm start` | servir a versão gerada |
+| `npm run typecheck` | conferir os tipos |
+| `npm run lint` | conferir o código |
+| `npm test` | testes de unidade |
+| `npm run test:e2e` | testes dos fluxos e do PWA; usa o Chrome instalado e já faz o build |
+| `npm run api:types` | gerar os tipos a partir do contrato |
+| `npm run pwa:assets` | gerar ícones e telas de abertura |
 
-## Deploy on Vercel
+## Documentação
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ARCHITECTURE.md](ARCHITECTURE.md): onde cada código fica e como os dados são buscados.
+- [docs/regras](docs/regras): regras do sistema.
+- [task](task/README.md): tarefas de implementação.
