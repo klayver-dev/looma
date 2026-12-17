@@ -3,8 +3,9 @@
 import { Columns3Icon, LayoutGridIcon, ListIcon } from "lucide-react";
 
 import { ApprovalNotice } from "@/components/tasks/approval-notice";
+import { PersonFilter } from "@/components/tasks/person-filter";
 import { StatusTabs } from "@/components/tasks/status-tabs";
-import { TaskSearch } from "@/components/tasks/task-search";
+import { TaskFiltersBar } from "@/components/tasks/task-filters-bar";
 import { TaskTable } from "@/components/tasks/task-table";
 import { EmptyState } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
@@ -41,7 +42,11 @@ export function TasksScreen() {
           }}
         />
       )}
-      <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <PersonFilter
+          filters={filters}
+          onChange={(pessoa) => setFilter({ pessoa })}
+        />
         <Segmented
           label="Como ver as tarefas"
           value={view}
@@ -50,13 +55,7 @@ export function TasksScreen() {
           compact
         />
       </div>
-      <div className="mt-3.5 mb-5 flex flex-wrap gap-2">
-        <TaskSearch
-          className="flex-[1_1_200px]"
-          value={values.busca}
-          onChange={(busca) => setFilter({ busca })}
-        />
-      </div>
+      <TaskFiltersBar values={values} onChange={setFilter} onClear={clear} />
       <StatusTabs
         filters={filters}
         statusId={statusId}
