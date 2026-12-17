@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 
-import { PageBody, PageHeader } from "@/components/layout/page-header";
-import { EmptyState } from "@/components/ui/panel";
+import { ProfileForm } from "@/components/settings/profile-form";
+import { SettingsPage } from "@/components/settings/settings-page";
 
-export const metadata: Metadata = { title: "Configurações" };
+export const metadata: Metadata = { title: "Meu perfil" };
 
-export default function SettingsPage() {
+export default function ProfilePage() {
   return (
-    <>
-      <PageHeader title="Configurações" />
-      <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
-      </PageBody>
-    </>
+    <SettingsPage title="Meu perfil" description="Seus dados no Looma.">
+      <ProfileForm />
+    </SettingsPage>
   );
 }
