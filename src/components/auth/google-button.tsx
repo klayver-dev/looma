@@ -1,18 +1,14 @@
 "use client";
 
-import { toast } from "sonner";
-
 import { Button } from "@/components/ui/button";
-import { API_URL, USES_EXAMPLE_DATA } from "@/lib/env";
+import { API_URL } from "@/lib/env";
 
 /** Sai do Looma para o login do Google. Quem cuida de tudo é a API (ACE-14). */
 export function GoogleButton({ children }: { children: string }) {
   const start = () => {
-    if (USES_EXAMPLE_DATA)
-      toast("O login do Google precisa da API. Use o e-mail e a senha.");
     // A API fica em outro endereço, então a saída é do navegador, não do roteador.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    else window.location.assign(`${API_URL}/auth/google`);
+    window.location.assign(`${API_URL}/auth/google`);
   };
 
   return (

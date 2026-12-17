@@ -48,9 +48,6 @@ export const taskSchema = z.object({
   assigneeId: z.string().optional(),
 });
 
-/** Os campos que a edição muda. */
-export const taskUpdateSchema = taskSchema.omit({ assigneeId: true }).partial();
-
 /**
  * O formulário sabe qual projeto é pessoal, e só o de cliente exige SP (PTS-01).
  */
@@ -70,12 +67,6 @@ export const pullRequestUrlSchema = z
   .trim()
   .max(500, "O link passa de 500 caracteres.")
   .regex(/^https:\/\/[^\s/]+\.[^\s]+$/, "O link precisa começar com https://");
-
-export const pullRequestsSchema = z.object({
-  pullRequestUrls: z
-    .array(pullRequestUrlSchema)
-    .max(10, "Coloque até 10 links."),
-});
 
 /** Campos de link do formulário. Os vazios são ignorados (PRL-02). */
 export const pullRequestLinksSchema = z.object({

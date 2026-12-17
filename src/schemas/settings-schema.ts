@@ -25,13 +25,6 @@ export const WEEK_DAYS = [
   "sun",
 ] as const;
 
-export const preferencesSchema = z.object({
-  theme: z.enum(["light", "dark", "system"]),
-  menuCollapsed: z.boolean(),
-  tasksView: z.enum(["list", "kanban", "cards"]),
-  tableDensity: z.enum(["default", "compact"]),
-});
-
 export const statusSchema = z.object({
   name: z
     .string()

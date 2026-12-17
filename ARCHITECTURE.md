@@ -243,8 +243,8 @@ Decidido em 16/12/2026: o backend é uma **API separada**, fora deste projeto. E
 
 - Este projeto não acessa banco de dados e não guarda regra de negócio de servidor.
 - Toda comunicação passa por `src/services/`, com o API Client apontando para o endereço da API.
-- Até a API existir, as telas usam mocks no lugar do service, como na seção 7. O formato deles segue o contrato combinado, nunca um formato inventado na hora.
-- O contrato está em [docs/api](docs/api/README.md), aprovado em 16/12/2026. Services, mocks e tipos seguem o `openapi.json`. Mudança começa por ele.
+- Os mocks foram removidos em 17/12/2026, a pedido, antes da integração. Sem a API no ar, as telas mostram erro ao carregar.
+- O contrato está em [docs/api](docs/api/README.md), aprovado em 16/12/2026. Services e tipos seguem o `openapi.json`. Mudança começa por ele.
 - O login fica em cookie protegido, criado pela API. O código da página não lê nem guarda token.
 - Não criar rota de API nem Server Action no Next.js para fazer o papel do backend. Se surgir um motivo técnico, como guardar a sessão em cookie seguro, pergunte antes.
 

@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { PersonAvatar } from "@/components/common/person-avatar";
-import { ExampleSwitcher } from "@/components/layout/example-switcher";
 import {
   ADMIN_ITEMS,
   isCurrent,
@@ -156,7 +155,6 @@ export function Sidebar() {
       )}
 
       <div className="mt-auto flex flex-col gap-[3px] pt-4">
-        <ExampleSwitcher collapsed={collapsed} />
         {toLink(SETTINGS_ITEM)}
         <Link
           href={ROUTES.settings}

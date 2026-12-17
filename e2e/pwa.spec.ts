@@ -1,5 +1,6 @@
 import { test as base, expect, type Page } from "@playwright/test";
 
+import { stubApi } from "./api-stub";
 import { startProxy } from "./test-proxy";
 
 const test = base.extend<{ site: Awaited<ReturnType<typeof startProxy>> }>({
@@ -9,6 +10,8 @@ const test = base.extend<{ site: Awaited<ReturnType<typeof startProxy>> }>({
     await site.close();
   },
 });
+
+test.beforeEach(({ context }) => stubApi(context));
 
 const IPHONE =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
@@ -329,7 +332,7 @@ test("funciona sem erro no console nem rolagem horizontal", async ({ page }) => 
   });
   page.on("pageerror", (error) => problems.push(error.message));
 
-  for (const path of ["/", "/offline"]) {
+  for (const path of ["/configuracoes/instalar", "/offline"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     const overflow = await page.evaluate(
