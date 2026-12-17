@@ -6,6 +6,7 @@ import { ApprovalNotice } from "@/components/tasks/approval-notice";
 import { PersonFilter } from "@/components/tasks/person-filter";
 import { StatusTabs } from "@/components/tasks/status-tabs";
 import { TaskFiltersBar } from "@/components/tasks/task-filters-bar";
+import { TaskGroups } from "@/components/tasks/task-groups";
 import { TaskTable } from "@/components/tasks/task-table";
 import { EmptyState } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
@@ -63,6 +64,8 @@ export function TasksScreen() {
       />
       {view === "list" ? (
         <TaskTable query={{ ...filters, statusId }} isFiltered={isFiltered} />
+      ) : view === "cards" ? (
+        <TaskGroups filters={filters} statusId={statusId} />
       ) : (
         <EmptyState>Esta visão está a caminho.</EmptyState>
       )}
