@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
 
 # next.js
 /.next/
@@ -19,6 +21,10 @@
 
 # production
 /build
+
+# service worker, gerado no build
+/public/sw.js
+/public/sw.js.map
 
 # misc
 .DS_Store

@@ -248,6 +248,25 @@ Decidido em 16/12/2026: o backend é uma **API separada**, fora deste projeto. E
 - O login fica em cookie protegido, criado pela API. O código da página não lê nem guarda token.
 - Não criar rota de API nem Server Action no Next.js para fazer o papel do backend. Se surgir um motivo técnico, como guardar a sessão em cookie seguro, pergunte antes.
 
+### PWA
+
+O Looma pode ser instalado no celular e no computador.
+
+| Parte | Onde fica |
+| --- | --- |
+| Nome, cores e telas de abertura | `src/lib/pwa/app-info.json` |
+| Manifest | `src/app/manifest.ts` |
+| Service worker e cache | `src/lib/pwa/service-worker.ts` |
+| Convite para instalar e aviso de versão nova | `src/lib/pwa/`, `src/hooks/` e `src/components/common/` |
+| Tela sem conexão | `src/app/offline/` |
+| Testes | `e2e/`, com `npm run test:e2e` |
+
+- **Cache só do que é público e igual para todos.** Página, dado de tela e resposta da API nunca entram. Não usar o `defaultCache` do Serwist, que guarda tudo isso.
+- O `public/sw.js` é gerado por `npm run build`, depois do `next build`, e não vai para o Git. A hospedagem precisa usar `npm run build`, e não `next build` direto.
+- O service worker só funciona no build de produção e com HTTPS, ou em `localhost`. Em `npm run dev` ele é removido.
+- A versão nova só entra quando a pessoa aceita ou fecha o app.
+- Mudou a logo ou a cor de fundo? Rode `npm run pwa:assets`.
+
 ### Decisões em aberto
 
 Nenhuma destas deve ser decidida sem perguntar.

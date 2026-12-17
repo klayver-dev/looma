@@ -123,6 +123,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Afasta o conteúdo do recorte da câmera e da barra de gestos. */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   html {
     @apply font-sans;
