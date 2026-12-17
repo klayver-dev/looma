@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageBody, PageHeader } from "@/components/layout/page-header";
-import { EmptyState } from "@/components/ui/panel";
+import { RankingScreen } from "@/components/ranking/ranking-screen";
 
 export const metadata: Metadata = { title: "Ranking" };
 
@@ -10,7 +10,7 @@ export default function RankingPage() {
     <>
       <PageHeader title="Ranking" />
       <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
+        <RankingScreen />
       </PageBody>
     </>
   );
