@@ -1,6 +1,6 @@
 ---
-name: looma-commit
-description: Monta mensagens de commit e nomes de branch do Looma em português, no padrão Conventional Commits, e indica quando separar em mais de um commit. Use sempre que for commitar ou quando pedirem "commit", "commita", "mensagem de commit", "separa os commits", "nome de branch" ou "/looma-commit". Só faz commit ou push com autorização explícita.
+name: rr-commit
+description: Monta mensagens de commit e nomes de branch do Looma em português, no padrão Conventional Commits, e indica quando separar em mais de um commit. Use sempre que for commitar ou quando pedirem "commit", "commita", "mensagem de commit", "separa os commits", "nome de branch" ou "/rr-commit". Só faz commit ou push com autorização explícita.
 ---
 
 # Commit do Looma
