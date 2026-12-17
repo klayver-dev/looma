@@ -1,5 +1,7 @@
 # 031 - Criar a tela Projetos em cartões e tabela
 
+**Branch:** `feat/criar-tela-de-projetos`
+
 **Contexto:**
 
 O admin vê o andamento de cada projeto. Figma: Desktop, Projetos (2:54836) e Componentes, Cartão de projeto (2:70274). Regras: TEL-43, TEL-47, PRJ-17, PRJ-18. Endpoint: `/projects/stats`.

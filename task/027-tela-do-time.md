@@ -1,5 +1,7 @@
 # 027 - Criar a tela do Time em cartões e tabela
 
+**Branch:** `feat/criar-tela-do-time`
+
 **Contexto:**
 
 O admin acompanha as pessoas. Figma: Desktop, Time (2:53867); Celular 2:66320. Regras: TEL-41, TEL-48, TEL-49, ACE-05. Endpoints: `/team/members/stats`, `/team/candidates`.

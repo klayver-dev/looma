@@ -1,5 +1,7 @@
 # 040 - Revisar o celular, o tema claro e os fluxos completos
 
+**Branch:** `test/revisar-telas-e-testar-fluxos-completos`
+
 **Contexto:**
 
 Com tudo pronto, falta conferir o conjunto. Figma: página Celular inteira e as seções Tema claro (2:70282 e 2:70290). Regras: VIS-02, VIS-08, decisão 42.

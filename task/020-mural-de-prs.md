@@ -1,5 +1,7 @@
 # 020 - Criar o mural de entregas da aba PRs
 
+**Branch:** `feat/criar-mural-de-prs`
+
 **Contexto:**
 
 Cada tarefa finalizada vira uma mensagem, no estilo do Slack. Figma: Desktop, PRs (2:51749) e do dev (10:74637); Celular 2:64211. Regras: TEL-27 a TEL-34, TEL-68 a TEL-70. Endpoints: `/deliveries`, `/deliveries/days`.

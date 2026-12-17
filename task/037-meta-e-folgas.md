@@ -1,5 +1,7 @@
 # 037 - Criar a meta do foguinho e as folgas
 
+**Branch:** `feat/criar-configuracoes-de-meta-e-folgas`
+
 **Contexto:**
 
 O admin muda a meta e cadastra feriados e férias. Figma: Desktop, Configurações, foguinho (2:56364) e Adicionar folga (18:31869). Regras: RNK-10 a RNK-16, CFG-12, CFG-13. Endpoints: `/settings/streak`, `/settings/days-off`.

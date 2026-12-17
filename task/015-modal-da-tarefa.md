@@ -1,5 +1,7 @@
 # 015 - Criar o modal com os dados da tarefa
 
+**Branch:** `feat/criar-modal-de-ver-tarefa`
+
 **Contexto:**
 
 Clicar em uma tarefa abre tudo sobre ela. Figma: Desktop, Tarefa aberta (2:49714), Tarefa concluída (18:27800) e Tarefa a fazer do dev (18:28935). Regras: TEL-08 a TEL-13, BRA-01 a BRA-14, PRL-07. Endpoints: `/tasks/{number}`, `/history`, `/branch`.

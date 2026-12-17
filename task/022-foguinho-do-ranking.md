@@ -1,5 +1,7 @@
 # 022 - Criar o foguinho e a sequência de dias
 
+**Branch:** `feat/criar-foguinho-do-ranking`
+
 **Contexto:**
 
 O fogo mostra quantos dias seguidos a pessoa bateu a meta. Figma: Desktop, Ranking (2:52740), coluna da direita. Regras: RNK-07, RNK-11, RNK-12, RNK-15, TEL-65 a TEL-67, TEL-71, TEL-72.

@@ -1,5 +1,7 @@
 # 006 - Criar a barra inferior e a lista Mais no celular
 
+**Branch:** `feat/criar-barra-inferior-do-celular`
+
 **Contexto:**
 
 No celular a navegação fica embaixo. Figma: Componentes, Bottom Tab Bar (18:467) e Celular, seção Mais aberto (18:11166). Regras: VIS-17.

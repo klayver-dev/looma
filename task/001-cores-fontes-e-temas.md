@@ -1,5 +1,7 @@
 # 001 - Aplicar as cores, a fonte e os temas do Figma
 
+**Branch:** `feat/cores-fontes-e-temas`
+
 **Contexto:**
 
 O projeto ainda usa as cores padrão do shadcn. O Figma define as cores dos temas escuro e claro, as cores das etiquetas e os estilos de texto em Inter. Figma: Componentes, quadro Fundação (2:70063). Regras: VIS-01, VIS-02, CFG-07.

@@ -1,5 +1,7 @@
 # 004 - Preparar a comunicação com a API e os dados de exemplo
 
+**Branch:** `feat/criar-cliente-da-api-e-dados-de-exemplo`
+
 **Contexto:**
 
 A API é separada e ainda não existe. Até lá, as telas usam dados de exemplo no formato do contrato. Base: `docs/api/openapi.json` e `ARCHITECTURE.md`, seções 3, 4 e 7.
