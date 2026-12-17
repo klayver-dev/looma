@@ -31,3 +31,21 @@ export function useProject(projectId: string) {
     queryFn: () => projectsService.get(projectId),
   });
 }
+
+/** Entrega e pessoas do projeto (TEL-44). Sem versão, soma todas. */
+export function useProjectAnalysis(projectId: string, version?: number) {
+  return useQuery({
+    queryKey: projectsKeys.analysis(projectId, version),
+    queryFn: () => projectsService.getAnalysis(projectId, version),
+    placeholderData: (previous) =>
+      previous?.project.id === projectId ? previous : undefined,
+  });
+}
+
+/** Versões do projeto, da mais nova para a primeira. */
+export function useVersions(projectId: string) {
+  return useQuery({
+    queryKey: projectsKeys.versions(projectId),
+    queryFn: () => projectsService.listVersions(projectId),
+  });
+}
