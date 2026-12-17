@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageBody, PageHeader } from "@/components/layout/page-header";
-import { EmptyState } from "@/components/ui/panel";
+import { ProjectsScreen } from "@/components/projects/projects-screen";
 
 export const metadata: Metadata = { title: "Projetos" };
 
@@ -10,7 +10,7 @@ export default function ProjectsPage() {
     <>
       <PageHeader title="Projetos" />
       <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
+        <ProjectsScreen />
       </PageBody>
     </>
   );
