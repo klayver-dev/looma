@@ -214,9 +214,11 @@ function devDashboard(db: ExampleDb, me: DbPerson, now: number): DevDashboard {
     ),
     rankingPosition: mine?.points ? mine.position : null,
     rankingSize: ranking.length,
-    nextTasks: own
-      .filter((task) => functionOf(db, task) === "todo")
-      .sort(byUrgency)
+    // As iniciadas vêm primeiro, como no Figma.
+    nextTasks: ["in_progress", "todo"]
+      .flatMap((fn) =>
+        own.filter((task) => functionOf(db, task) === fn).sort(byUrgency),
+      )
       .slice(0, 5)
       .map((task) => toListItem(db, me, task)),
     streak: streakOf(db, me.id, today),
