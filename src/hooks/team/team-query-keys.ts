@@ -7,5 +7,6 @@ export const teamKeys = {
   members: (active?: boolean) => ["team", "members", { active }] as const,
   analysis: (personId: string, range: DayRange) =>
     ["team", "analysis", personId, range] as const,
+  removal: (personId: string) => ["team", "removal", personId] as const,
   candidates: (search: string) => ["team", "candidates", { search }] as const,
 };

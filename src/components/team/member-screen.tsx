@@ -12,6 +12,7 @@ import { LevelSelect } from "@/components/team/level-select";
 import { MemberCharts } from "@/components/team/member-charts";
 import { MemberMetrics } from "@/components/team/member-metrics";
 import { MemberRecords } from "@/components/team/member-records";
+import { RemoveMemberButton } from "@/components/team/remove-member-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRanking } from "@/hooks/ranking/use-ranking-queries";
 import { useTaskFilters } from "@/hooks/tasks/use-task-filters";
@@ -105,6 +106,8 @@ function MemberSummary({
   const { data: team } = useTeamStats();
   const stats = team?.items.find((member) => member.person.id === person.id);
   const admins = team?.items.filter((member) => member.level === "admin");
+  // Precisa existir pelo menos um admin (PES-14).
+  const isLastAdmin = level === "admin" && admins?.length === 1;
 
   return (
     <div className="mb-[18px] flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -118,11 +121,10 @@ function MemberSummary({
           </p>
         )}
       </div>
-      <LevelSelect
-        person={person}
-        level={level}
-        isLastAdmin={level === "admin" && admins?.length === 1}
-      />
+      <div className="flex flex-wrap items-center gap-3">
+        <LevelSelect person={person} level={level} isLastAdmin={isLastAdmin} />
+        {team && !isLastAdmin && <RemoveMemberButton person={person} />}
+      </div>
     </div>
   );
 }
