@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
+
 import { LoadError } from "@/components/common/load-error";
 import { PersonAvatar } from "@/components/common/person-avatar";
+import { CandidateModal } from "@/components/team/candidate-modal";
 import { TEAM_CARD_STYLES } from "@/components/team/member-card";
 import { TEAM_GRID, TeamSection } from "@/components/team/team-section";
 import { Chip } from "@/components/ui/chip";
@@ -13,6 +16,8 @@ import { cn } from "@/lib/utils";
 /** Quem se cadastrou e ainda está sem time (ACE-05). */
 export function CandidatesSection({ asList }: { asList: boolean }) {
   const { data, error, refetch } = useCandidates();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const opened = data?.items.find(({ id }) => id === openId);
 
   return (
     <TeamSection
@@ -34,13 +39,16 @@ export function CandidatesSection({ asList }: { asList: boolean }) {
           }
         >
           {data.items.map((candidate) => (
-            <div
+            <button
               key={candidate.id}
-              className={
+              type="button"
+              onClick={() => setOpenId(candidate.id)}
+              className={cn(
                 asList
-                  ? "flex items-center gap-3 border-t border-line px-3.5 py-2.5 first:border-t-0"
-                  : TEAM_CARD_STYLES
-              }
+                  ? "flex w-full items-center gap-3 border-t border-line px-3.5 py-2.5 text-left outline-none first:border-t-0 hover:bg-panel-2 focus-visible:-outline-offset-2"
+                  : `${TEAM_CARD_STYLES} hover:border-ink-soft`,
+                "cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-light",
+              )}
             >
               <span
                 className={cn(
@@ -63,9 +71,12 @@ export function CandidatesSection({ asList }: { asList: boolean }) {
               {candidate.pendingInvitationId && (
                 <Chip color="blue">Convite enviado</Chip>
               )}
-            </div>
+            </button>
           ))}
         </div>
+      )}
+      {opened && (
+        <CandidateModal candidate={opened} onClose={() => setOpenId(null)} />
       )}
     </TeamSection>
   );
