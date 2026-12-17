@@ -2,6 +2,7 @@ import {
   FlameIcon,
   LockKeyholeIcon,
   SparklesIcon,
+  TagIcon,
   UserIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -42,6 +43,13 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     label: "Foguinho",
     icon: FlameIcon,
     keywords: "meta sequência ranking dia semana tarefas feriados férias folgas",
+    adminOnly: true,
+  },
+  {
+    href: ROUTES.settingsStatuses,
+    label: "Status",
+    icon: TagIcon,
+    keywords: "cor nome criar coluna kanban",
     adminOnly: true,
   },
 ];
