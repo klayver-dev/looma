@@ -1,7 +1,15 @@
 import { apiClient } from "@/services/api/api-client";
-import type { Candidate, Invitation, Member, MemberStats } from "@/types/api";
+import type {
+  Candidate,
+  Invitation,
+  Level,
+  Member,
+  MemberAnalysis,
+  MemberStats,
+} from "@/types/api";
 import type { MemberStatsQuery } from "@/types/member-stats-query";
 import type { Page } from "@/types/pagination";
+import type { DayRange } from "@/types/period";
 
 export const teamService = {
   async listMembers(active?: boolean): Promise<Member[]> {
@@ -36,6 +44,25 @@ export const teamService = {
     const { data } = await apiClient.get<Page<Candidate>>("/team/candidates", {
       params: { search: search || undefined, pageSize: 100 },
     });
+    return data;
+  },
+
+  async getAnalysis(
+    personId: string,
+    { from, to }: DayRange,
+  ): Promise<MemberAnalysis> {
+    const { data } = await apiClient.get<MemberAnalysis>(
+      `/team/members/${personId}/analysis`,
+      { params: { from: from ?? undefined, to } },
+    );
+    return data;
+  },
+
+  async changeLevel(personId: string, level: Level): Promise<Member> {
+    const { data } = await apiClient.patch<Member>(
+      `/team/members/${personId}`,
+      { level },
+    );
     return data;
   },
 
