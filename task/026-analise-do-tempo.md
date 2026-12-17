@@ -1,5 +1,7 @@
 # 026 - Criar a tela de análise do tempo
 
+**Branch:** `feat/criar-tela-de-analise-do-tempo`
+
 **Contexto:**
 
 Mostra quanto tempo as tarefas levam. Figma: Desktop, Tempo (2:53013) e Meu tempo do dev (10:75799); Celular 2:65468. Regras: TEL-19, TEL-20, TEL-57 a TEL-61, TMP-13. Endpoints: `/time/summary`, `/time/tasks`.

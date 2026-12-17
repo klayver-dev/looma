@@ -1,5 +1,7 @@
 # 036 - Criar a seção Aparência das Configurações
 
+**Branch:** `feat/criar-configuracoes-de-aparencia`
+
 **Contexto:**
 
 Cada pessoa escolhe como vê o Looma. Figma: Desktop, Configurações, aparência (18:13698). Regras: CFG-07 a CFG-09. Endpoint: `/me/preferences`.

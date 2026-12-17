@@ -1,5 +1,7 @@
 # 039 - Criar a seção Integrações das Configurações
 
+**Branch:** `feat/criar-configuracoes-de-integracoes`
+
 **Contexto:**
 
 A seção já existe, mas nada conecta na primeira versão. Figma: Desktop, Configurações, integrações (18:13903). Regras: CFG-10, CFG-11.

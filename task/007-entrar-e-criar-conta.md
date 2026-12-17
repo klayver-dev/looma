@@ -1,5 +1,7 @@
 # 007 - Criar as telas de entrar e de criar conta
 
+**Branch:** `feat/criar-telas-de-entrar-e-criar-conta`
+
 **Contexto:**
 
 São a porta de entrada do Looma. Figma: Desktop, Entrar (2:56713) e Criar conta (2:56829); Celular 2:68945 e 2:68993. Regras: VIS-03, VIS-07, ACE-02, ACE-14, ACE-22, ACE-23, ACE-26. Endpoints: `/auth/login`, `/auth/register`, `/auth/google`.

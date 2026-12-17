@@ -1,5 +1,7 @@
 # 002 - Criar os botões, os campos e a seleção do Looma
 
+**Branch:** `feat/botoes-campos-e-selecao`
+
 **Contexto:**
 
 Todas as telas usam os mesmos botões e campos. Figma: Componentes, quadros Ações (2:70205) e Formulário (2:70217). Regras: VIS-04, VIS-09, VIS-10, ACE-20.

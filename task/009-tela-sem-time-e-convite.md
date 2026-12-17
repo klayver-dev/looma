@@ -1,5 +1,7 @@
 # 009 - Criar a tela de quem ainda não está em um time
 
+**Branch:** `feat/criar-tela-de-pessoa-sem-time`
+
 **Contexto:**
 
 Quem não tem time não vê nada além do convite. Figma: Desktop, Sem time (2:57180) e Celular (2:69206). Regras: ACE-03, ACE-06, ACE-07, ACE-10. Endpoints: `/me/invitations`.
