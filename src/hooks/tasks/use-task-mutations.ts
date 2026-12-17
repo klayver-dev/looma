@@ -49,6 +49,33 @@ export const useUpdatePullRequests = (number: number) =>
     tasksService.updatePullRequests(number, urls),
   );
 
+export const useReopenTask = (number: number) =>
+  useTaskAction(() => tasksService.reopen(number));
+
+export const useCancelTask = (number: number) =>
+  useTaskAction(() => tasksService.cancel(number));
+
+export const useTransferTask = (number: number) =>
+  useTaskAction((personId: string) => tasksService.transfer(number, personId));
+
+export const useUpdateTaskTime = (number: number) =>
+  useTaskAction((seconds: number) => tasksService.updateTime(number, seconds));
+
+export function useDeleteTask(number: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => tasksService.remove(number),
+    onSuccess: () => {
+      const deleted = [tasksKeys.detail(number), tasksKeys.history(number)];
+      // A tarefa não existe mais, então não adianta buscar de novo.
+      void queryClient.invalidateQueries({
+        predicate: ({ queryKey }) =>
+          !deleted.some((key) => key.every((part, at) => part === queryKey[at])),
+      });
+    },
+  });
+}
+
 export function useFinishTask(number: number) {
   const queryClient = useQueryClient();
   return useMutation({
