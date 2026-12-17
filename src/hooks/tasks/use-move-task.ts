@@ -15,13 +15,16 @@ import type { Page } from "@/types/pagination";
 import type { TaskListQuery } from "@/types/task-filters";
 import type { TaskMove } from "@/utils/task-move";
 
+/** Finalizar fica de fora: abre um modal antes. */
+type DirectMove = Exclude<TaskMove, "finish">;
+
 interface MoveInput {
   task: TaskListItem;
   target: Status;
-  move: TaskMove;
+  move: DirectMove;
 }
 
-const MOVES: Record<TaskMove, (input: MoveInput) => Promise<unknown>> = {
+const MOVES: Record<DirectMove, (input: MoveInput) => Promise<unknown>> = {
   approve: ({ task }) => tasksService.approve(task.number),
   start: ({ task }) => tasksService.start(task.number),
   change_status: ({ task, target }) =>

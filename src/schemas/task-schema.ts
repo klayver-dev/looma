@@ -88,6 +88,27 @@ export const pullRequestsSchema = z.object({
     .max(10, "Coloque até 10 links."),
 });
 
+/** Campos de link do formulário. Os vazios são ignorados (PRL-02). */
+export const pullRequestLinksSchema = z.object({
+  links: z
+    .array(
+      z.object({
+        url: z
+          .string()
+          .trim()
+          .superRefine((url, context) => {
+            const result = pullRequestUrlSchema.safeParse(url);
+            if (url && !result.success)
+              context.addIssue({
+                code: "custom",
+                message: result.error.issues[0].message,
+              });
+          }),
+      }),
+    )
+    .max(10, "Coloque até 10 links."),
+});
+
 export const rejectSchema = z.object({
   reason: z
     .string()

@@ -1,5 +1,6 @@
 import { apiClient } from "@/services/api/api-client";
 import type {
+  FinishResult,
   HistoryEvent,
   NextNumber,
   StatusCount,
@@ -80,6 +81,28 @@ export const tasksService = {
 
   async start(number: number): Promise<Task> {
     const { data } = await apiClient.post<Task>(`/tasks/${number}/start`);
+    return data;
+  },
+
+  async finish(
+    number: number,
+    pullRequestUrls: string[],
+  ): Promise<FinishResult> {
+    const { data } = await apiClient.post<FinishResult>(
+      `/tasks/${number}/finish`,
+      { pullRequestUrls },
+    );
+    return data;
+  },
+
+  async updatePullRequests(
+    number: number,
+    pullRequestUrls: string[],
+  ): Promise<Task> {
+    const { data } = await apiClient.put<Task>(
+      `/tasks/${number}/pull-requests`,
+      { pullRequestUrls },
+    );
     return data;
   },
 

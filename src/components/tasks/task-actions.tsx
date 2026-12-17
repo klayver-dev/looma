@@ -1,0 +1,59 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { FinishTaskModal } from "@/components/tasks/finish-task-modal";
+import { Button } from "@/components/ui/button";
+import { useStartTask } from "@/hooks/tasks/use-task-mutations";
+import { errorMessage } from "@/services/api/api-error";
+import type { Task } from "@/types/api";
+
+/** O próximo passo da tarefa. Só aparece o que a pessoa pode fazer (TEL-11). */
+export function TaskActions({ task }: { task: Task }) {
+  const can = (action: Task["allowedActions"][number]) =>
+    task.allowedActions.includes(action);
+
+  return (
+    <div className="mb-4 flex flex-col gap-2.5 empty:hidden">
+      {can("start") && <StartButton number={task.number} />}
+      {can("finish") && <FinishButton task={task} />}
+    </div>
+  );
+}
+
+function StartButton({ number }: { number: number }) {
+  const start = useStartTask(number);
+  return (
+    <Button
+      size="lg"
+      className="w-full"
+      disabled={start.isPending}
+      onClick={() =>
+        start.mutate(undefined, {
+          onSuccess: () => toast("Tarefa iniciada. O tempo está contando."),
+          onError: (error) => toast.error(errorMessage(error)),
+        })
+      }
+    >
+      Iniciar
+    </Button>
+  );
+}
+
+function FinishButton({ task }: { task: Task }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button
+        variant="success"
+        size="lg"
+        className="w-full"
+        onClick={() => setOpen(true)}
+      >
+        Finalizar
+      </Button>
+      <FinishTaskModal task={task} open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}
