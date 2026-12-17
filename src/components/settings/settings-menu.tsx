@@ -3,7 +3,7 @@
 import { LogOutIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { PersonAvatar } from "@/components/common/person-avatar";
@@ -23,6 +23,14 @@ export function SettingsMenu() {
   const pathname = usePathname();
   const logout = useLogout();
   const [search, setSearch] = useState("");
+  const menu = useRef<HTMLElement>(null);
+
+  // Na faixa do celular, a seção aberta pode ficar fora da tela.
+  useEffect(() => {
+    menu.current
+      ?.querySelector("[aria-current]")
+      ?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [pathname]);
 
   const sections = SETTINGS_SECTIONS.filter(
     ({ adminOnly, label, keywords }) =>
@@ -32,6 +40,7 @@ export function SettingsMenu() {
 
   return (
     <nav
+      ref={menu}
       aria-label="Configurações"
       className="flex shrink-0 flex-col gap-3 overflow-auto bg-panel px-3.5 py-[18px] text-sm lg:sticky lg:top-0 lg:h-dvh lg:w-60 max-lg:flex-row max-lg:gap-1 max-lg:px-3 max-lg:py-2"
     >
