@@ -7,6 +7,7 @@ import { LoadError } from "@/components/common/load-error";
 import { AppShellSkeleton } from "@/components/layout/app-shell-skeleton";
 import { BottomBar } from "@/components/layout/bottom-bar";
 import { Sidebar } from "@/components/layout/sidebar";
+import { TaskModal } from "@/components/tasks/task-modal";
 import { SessionProvider } from "@/contexts/session-context";
 import { useMe } from "@/hooks/session/use-session-queries";
 import { ROUTES } from "@/lib/routes";
@@ -61,6 +62,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
         <BottomBar />
       </div>
+      <TaskModal />
     </SessionProvider>
   );
 }
