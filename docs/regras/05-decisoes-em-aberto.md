@@ -97,3 +97,4 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 78 | Quando alguém sai do time, as tarefas pessoais ficam guardadas e as não aprovadas vão para o dev escolhido. | 16/12/2026 |
 | 79 | O primeiro login com o Google apaga a senha que a conta tinha. | 16/12/2026 |
 | 80 | O sistema é um PWA: dá para instalar no celular, e sem conexão aparece uma tela de aviso. | 16/12/2026 |
+| 81 | O Figma está validado e manda nas telas. As regras propostas podem ser seguidas. | 16/12/2026 |

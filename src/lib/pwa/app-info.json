@@ -2,7 +2,7 @@
   "name": "Looma",
   "description": "Tarefas, pontos e tempo do time em um só lugar.",
   "backgroundColor": "#ffffff",
-  "themeColor": "#ffffff",
+  "themeColor": "#0c0c0d",
   "startupScreens": [
     { "width": 375, "height": 667, "ratio": 2 },
     { "width": 375, "height": 812, "ratio": 3 },
