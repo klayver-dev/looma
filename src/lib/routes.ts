@@ -13,6 +13,7 @@ export const ROUTES = {
   settingsPassword: "/configuracoes/senha",
   settingsAppearance: "/configuracoes/aparencia",
   settingsStreak: "/configuracoes/foguinho",
+  settingsStatuses: "/configuracoes/status",
   login: "/entrar",
   register: "/criar-conta",
   recovery: "/recuperar-senha",
