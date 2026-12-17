@@ -1,36 +1,52 @@
 "use client";
 
-import {
-  useMutation,
-  useQueryClient,
-  type QueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { tasksKeys } from "@/hooks/tasks/tasks-query-keys";
 import { tasksService } from "@/services/tasks/tasks-service";
 import type { Task, TaskInput, TaskUpdateInput } from "@/types/api";
 
 /**
- * Guarda a tarefa que a API devolveu e atualiza o resto. Mudar uma tarefa mexe
- * também em avisos, ranking, tempo e projetos, por isso vale para tudo.
+ * Uma ação que devolve a tarefa. Guarda a resposta e atualiza o resto: mudar uma
+ * tarefa mexe também em avisos, ranking, tempo e projetos.
  */
-export function refreshAfterTask(queryClient: QueryClient, task?: Task) {
-  if (task) queryClient.setQueryData(tasksKeys.detail(task.number), task);
-  void queryClient.invalidateQueries();
-}
-
-export function useCreateTask() {
+function useTaskAction<T>(run: (input: T) => Promise<Task>) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: TaskInput) => tasksService.create(input),
-    onSuccess: (task) => refreshAfterTask(queryClient, task),
+    mutationFn: run,
+    onSuccess: (task) => {
+      queryClient.setQueryData(tasksKeys.detail(task.number), task);
+      void queryClient.invalidateQueries();
+    },
   });
 }
 
-export function useUpdateTask(number: number) {
+export const useCreateTask = () =>
+  useTaskAction((input: TaskInput) => tasksService.create(input));
+
+export const useUpdateTask = (number: number) =>
+  useTaskAction((input: TaskUpdateInput) => tasksService.update(number, input));
+
+export const useStartTask = (number: number) =>
+  useTaskAction(() => tasksService.start(number));
+
+export const useChangeStatus = (number: number) =>
+  useTaskAction((statusId: string) =>
+    tasksService.changeStatus(number, statusId),
+  );
+
+export const useUpdatePullRequests = (number: number) =>
+  useTaskAction((urls: string[]) =>
+    tasksService.updatePullRequests(number, urls),
+  );
+
+export function useFinishTask(number: number) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: TaskUpdateInput) => tasksService.update(number, input),
-    onSuccess: (task) => refreshAfterTask(queryClient, task),
+    mutationFn: (urls: string[]) => tasksService.finish(number, urls),
+    onSuccess: ({ task }) => {
+      queryClient.setQueryData(tasksKeys.detail(number), task);
+      void queryClient.invalidateQueries();
+    },
   });
 }

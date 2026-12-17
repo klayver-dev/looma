@@ -24,6 +24,12 @@ describe("moveFor (TEL-39)", () => {
     expect(moveFor(task("todo", "cancel"), target, true)).toBeNull();
   });
 
+  it("soltar em Concluída finaliza", () => {
+    const started = task("in_progress", "finish");
+    expect(moveFor(started, status("done"), false)).toBe("finish");
+    expect(moveFor(task("todo", "start"), status("done"), true)).toBeNull();
+  });
+
   it("o admin aprova levando para A fazer", () => {
     expect(
       moveFor(task("pending_approval", "approve"), status("todo"), true),

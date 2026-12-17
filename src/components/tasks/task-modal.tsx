@@ -3,11 +3,13 @@
 import { useState } from "react";
 
 import { LoadError } from "@/components/common/load-error";
-import { ExternalLink, Markdown } from "@/components/common/markdown";
+import { Markdown } from "@/components/common/markdown";
 import { EditTaskButton } from "@/components/tasks/edit-task-button";
+import { TaskActions } from "@/components/tasks/task-actions";
 import { TaskBranch } from "@/components/tasks/task-branch";
 import { TaskFacts } from "@/components/tasks/task-facts";
 import { TaskHistory } from "@/components/tasks/task-history";
+import { TaskPullRequests } from "@/components/tasks/task-pull-requests";
 import { TaskTitle } from "@/components/tasks/task-title";
 import { Modal, ModalBody } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -80,22 +82,12 @@ function TaskDetails({ task }: { task: Task }) {
       <div className="min-w-0 px-[22px] pt-[18px] pb-6">
         <h3 className={heading}>Descrição</h3>
         <Markdown text={task.description} className="mb-5" />
-        {task.pullRequestUrls.length > 0 && (
-          <>
-            <h3 className={heading}>PRs</h3>
-            <ul className="mb-5 flex flex-col gap-1">
-              {task.pullRequestUrls.map((url) => (
-                <li key={url}>
-                  <ExternalLink href={url}>{url}</ExternalLink>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+        <TaskPullRequests task={task} />
         <h3 className={heading}>Histórico</h3>
         <TaskHistory number={task.number} />
       </div>
       <aside className="min-w-0 border-line bg-background px-5 pt-[18px] pb-6 max-md:order-first max-md:border-b md:border-l">
+        <TaskActions task={task} />
         <TaskFacts task={task} />
         <TaskBranch task={task} />
         <div className="mt-4 flex flex-wrap gap-2">

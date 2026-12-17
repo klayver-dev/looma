@@ -3,11 +3,12 @@
 import type { ReactNode } from "react";
 
 import { PersonAvatar } from "@/components/common/person-avatar";
+import { TypeChip } from "@/components/tasks/task-chips";
 import {
-  PriorityChip,
-  StatusChip,
-  TypeChip,
-} from "@/components/tasks/task-chips";
+  PointsSelect,
+  PrioritySelect,
+  StatusSelect,
+} from "@/components/tasks/task-fact-selects";
 import { Tag } from "@/components/ui/chip";
 import { Help } from "@/components/ui/help";
 import { useNow } from "@/hooks/use-now";
@@ -26,7 +27,7 @@ export function TaskFacts({ task }: { task: Task }) {
         <span className="tabular-nums">#{task.number}</span>
       </Fact>
       <Fact label="Status">
-        <StatusChip status={task.status} />
+        <StatusSelect task={task} />
       </Fact>
       <Fact label="Responsável">
         <PersonAvatar person={task.assignee} size="sm" />
@@ -42,11 +43,11 @@ export function TaskFacts({ task }: { task: Task }) {
         <TypeChip type={task.type} />
       </Fact>
       <Fact label="Prioridade">
-        <PriorityChip priority={task.priority} />
+        <PrioritySelect task={task} />
       </Fact>
       {!task.project.personal && (
         <Fact label="SP" help={<Help about="SP">{POINTS_HELP}</Help>}>
-          <span className="tabular-nums">{task.points}</span>
+          <PointsSelect task={task} />
         </Fact>
       )}
       {seconds !== null && (

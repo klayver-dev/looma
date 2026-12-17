@@ -1,7 +1,7 @@
 import type { Status, TaskListItem } from "@/types/api";
 
 /** O que arrastar um cartão pode fazer. */
-export type TaskMove = "approve" | "start" | "change_status";
+export type TaskMove = "approve" | "start" | "finish" | "change_status";
 
 type Moving = Pick<TaskListItem, "status" | "allowedActions">;
 type Target = Pick<Status, "id" | "function" | "fixed">;
@@ -26,6 +26,7 @@ export function moveFor(
   // As outras ações sempre levam ao status inicial da função.
   if (!target.fixed) return null;
   if (target.function === "in_progress") return can("start") ? "start" : null;
+  if (target.function === "done") return can("finish") ? "finish" : null;
   if (target.function === "todo") {
     if (can("approve")) return "approve";
     // FLX-02: só o admin devolve uma Iniciada.

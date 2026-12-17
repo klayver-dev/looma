@@ -19,6 +19,7 @@ import {
 import { useState } from "react";
 
 import { LoadError } from "@/components/common/load-error";
+import { FinishTaskModal } from "@/components/tasks/finish-task-modal";
 import { TaskCard } from "@/components/tasks/task-card";
 import { Button } from "@/components/ui/button";
 import { Dot } from "@/components/ui/chip";
@@ -75,6 +76,7 @@ export function TaskKanban({ filters, statusId }: TaskKanbanProps) {
   const { data: counts, error, refetch } = useTaskCounts(filters);
   const moveTask = useMoveTask();
   const [dragged, setDragged] = useState<TaskListItem | null>(null);
+  const [finishing, setFinishing] = useState<TaskListItem | null>(null);
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
     // Segurar o dedo arrasta, e deslizar continua rolando a tela.
@@ -127,7 +129,8 @@ export function TaskKanban({ filters, statusId }: TaskKanbanProps) {
         const target = statuses.find(({ id }) => id === over?.id);
         const move = dragged && target && moveFor(dragged, target, isAdmin);
         setDragged(null);
-        if (move) moveTask.mutate({ task: dragged, target, move });
+        if (move === "finish") setFinishing(dragged);
+        else if (move) moveTask.mutate({ task: dragged, target, move });
       }}
     >
       <div className="grid auto-cols-[minmax(256px,1fr)] grid-flow-col items-start gap-3 overflow-x-auto pb-3 @max-[760px]:auto-cols-[82%]">
@@ -150,6 +153,13 @@ export function TaskKanban({ filters, statusId }: TaskKanbanProps) {
           <TaskCard task={dragged} now={now} className="cursor-grabbing bg-background shadow-lg" />
         )}
       </DragOverlay>
+      {finishing && (
+        <FinishTaskModal
+          task={finishing}
+          open
+          onClose={() => setFinishing(null)}
+        />
+      )}
     </DndContext>
   );
 }
