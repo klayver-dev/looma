@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
+import { DashboardScreen } from "@/components/dashboard/dashboard-screen";
 import { PageBody, PageHeader } from "@/components/layout/page-header";
 import { CreateTaskButton } from "@/components/tasks/create-task-button";
-import { EmptyState } from "@/components/ui/panel";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -13,7 +13,7 @@ export default function DashboardPage() {
         <CreateTaskButton />
       </PageHeader>
       <PageBody>
-        <EmptyState>Esta tela está a caminho.</EmptyState>
+        <DashboardScreen />
       </PageBody>
     </>
   );
