@@ -62,7 +62,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <SessionProvider me={me}>
+    // Outra pessoa começa do zero, sem o que a anterior deixou nos formulários.
+    <SessionProvider key={me.id} me={me}>
       <SavedTheme theme={me.preferences.theme} />
       <div className="flex min-h-dvh" data-density={me.preferences.tableDensity}>
         <Sidebar />
