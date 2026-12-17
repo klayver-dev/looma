@@ -9,7 +9,10 @@ import {
 } from "@/components/tasks/approval-actions";
 import { FinishTaskModal } from "@/components/tasks/finish-task-modal";
 import { Button } from "@/components/ui/button";
-import { useStartTask } from "@/hooks/tasks/use-task-mutations";
+import {
+  useReopenTask,
+  useStartTask,
+} from "@/hooks/tasks/use-task-mutations";
 import { errorMessage } from "@/services/api/api-error";
 import type { Task } from "@/types/api";
 
@@ -24,6 +27,7 @@ export function TaskActions({ task }: { task: Task }) {
       {task.status.function === "rejected" && <RejectedTask task={task} />}
       {can("start") && <StartButton number={task.number} />}
       {can("finish") && <FinishButton task={task} />}
+      {can("reopen") && <ReopenButton task={task} />}
     </div>
   );
 }
@@ -43,6 +47,33 @@ function StartButton({ number }: { number: number }) {
       }
     >
       Iniciar
+    </Button>
+  );
+}
+
+/** Volta para A fazer e tira os pontos (FLX-09 e FLX-21). */
+function ReopenButton({ task }: { task: Task }) {
+  const reopen = useReopenTask(task.number);
+  const losesPoints = task.status.function === "done" && task.points !== null;
+  return (
+    <Button
+      variant="outline"
+      size="lg"
+      className="w-full"
+      disabled={reopen.isPending}
+      onClick={() =>
+        reopen.mutate(undefined, {
+          onSuccess: () =>
+            toast(
+              losesPoints
+                ? "Tarefa reaberta. Os pontos saíram do ranking."
+                : "Tarefa reaberta.",
+            ),
+          onError: (error) => toast.error(errorMessage(error)),
+        })
+      }
+    >
+      Reabrir tarefa
     </Button>
   );
 }

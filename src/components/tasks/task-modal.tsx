@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { LoadError } from "@/components/common/load-error";
 import { Markdown } from "@/components/common/markdown";
+import { CloseTaskButtons } from "@/components/tasks/close-task-buttons";
 import { EditTaskButton } from "@/components/tasks/edit-task-button";
 import { TaskActions } from "@/components/tasks/task-actions";
 import { TaskBranch } from "@/components/tasks/task-branch";
@@ -92,6 +93,7 @@ function TaskDetails({ task }: { task: Task }) {
         <TaskBranch task={task} />
         <div className="mt-4 flex flex-wrap gap-2">
           <EditTaskButton task={task} />
+          <CloseTaskButtons task={task} />
         </div>
       </aside>
     </div>

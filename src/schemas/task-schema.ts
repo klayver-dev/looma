@@ -109,6 +109,15 @@ export const pullRequestLinksSchema = z.object({
     .max(10, "Coloque até 10 links."),
 });
 
+/** Tempo digitado em horas. Devolve em segundos, como a API guarda (TMP-11). */
+export const timeSchema = z.object({
+  hours: z
+    .string()
+    .trim()
+    .regex(/^\d+([.,]\d+)?$/, "Informe o tempo em horas.")
+    .transform((text) => Math.round(Number(text.replace(",", ".")) * 3600)),
+});
+
 export const rejectSchema = z.object({
   reason: z
     .string()

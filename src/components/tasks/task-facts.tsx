@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 
-import { PersonAvatar } from "@/components/common/person-avatar";
+import { AssigneeSelect } from "@/components/tasks/assignee-select";
+import { EditTimeButton } from "@/components/tasks/edit-time-button";
 import { TypeChip } from "@/components/tasks/task-chips";
 import {
   PointsSelect,
@@ -30,8 +31,7 @@ export function TaskFacts({ task }: { task: Task }) {
         <StatusSelect task={task} />
       </Fact>
       <Fact label="Responsável">
-        <PersonAvatar person={task.assignee} size="sm" />
-        {task.assignee.name}
+        <AssigneeSelect task={task} />
       </Fact>
       <Fact label="Criada por">{task.creator.name}</Fact>
       <Fact label="Projeto">
@@ -53,6 +53,7 @@ export function TaskFacts({ task }: { task: Task }) {
       {seconds !== null && (
         <Fact label="Tempo">
           <span className="tabular-nums">{formatDuration(seconds)}</span>
+          <EditTimeButton task={task} />
         </Fact>
       )}
       {task.previousTimes?.map(({ person, seconds: spent }) => (

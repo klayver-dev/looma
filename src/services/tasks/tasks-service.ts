@@ -118,6 +118,34 @@ export const tasksService = {
     return data;
   },
 
+  async reopen(number: number): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/reopen`);
+    return data;
+  },
+
+  async cancel(number: number): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/cancel`);
+    return data;
+  },
+
+  async transfer(number: number, assigneeId: string): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/transfer`, {
+      assigneeId,
+    });
+    return data;
+  },
+
+  async updateTime(number: number, seconds: number): Promise<Task> {
+    const { data } = await apiClient.put<Task>(`/tasks/${number}/time`, {
+      seconds,
+    });
+    return data;
+  },
+
+  async remove(number: number): Promise<void> {
+    await apiClient.delete(`/tasks/${number}`);
+  },
+
   async changeStatus(number: number, statusId: string): Promise<Task> {
     const { data } = await apiClient.put<Task>(`/tasks/${number}/status`, {
       statusId,
