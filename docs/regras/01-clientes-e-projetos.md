@@ -25,6 +25,8 @@ Exemplo: Cliente X → Backoffice → `[BO] Criar filtro de pedidos por data`
 | PRJ-20 | Ao criar o projeto, o cliente é escolhido em uma lista. A última opção cadastra um cliente novo ali mesmo. | Decidida |
 | PRJ-12 | O projeto pode ter uma foto ou logo, opcional. Aceita PNG, JPG ou WebP, com até 2 MB. | Decidida |
 | PRJ-11 | Tarefas de projeto pessoal aparecem com a tag Pessoal. | Decidida |
+| PRJ-21 | O projeto pessoal é sempre de quem cria. Como só o admin cria projeto, o dev não tem projeto pessoal. | Decidida |
+| PRJ-22 | O dev vê o nome de todos os clientes, porque filtra por eles. | Decidida |
 
 ## Versões
 

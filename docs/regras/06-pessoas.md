@@ -57,6 +57,8 @@ O cadastro e o convite para o time estão em [10-acesso.md](10-acesso.md). As re
 | PES-17 | Cada transferência fica no histórico: de quem, para quem, quando e quem fez. | Proposta |
 | PES-18 | Tarefa de projeto pessoal não pode ser transferida: o responsável é sempre o dono. | Decidida |
 | PES-19 | Ao tirar alguém do time, o admin confirma e, em seguida, abre um modal para ele escolher para qual dev vão as tarefas pendentes dessa pessoa. | Decidida |
+| PES-20 | As tarefas pessoais de quem sai do time ficam guardadas, sem ninguém ver, e voltam se a pessoa voltar. | Decidida |
+| PES-21 | As tarefas não aprovadas de quem sai vão junto com as pendentes para o dev escolhido. Se a pessoa também criou a tarefa, o admin pode corrigir e reenviar. | Decidida |
 
 Cliente não acessa o sistema na primeira versão (proposta).
 

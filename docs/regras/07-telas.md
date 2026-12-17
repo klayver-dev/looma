@@ -48,6 +48,7 @@ Valem para todas as telas.
 | CFG-13 | O admin cadastra ali os feriados do time e as férias de cada pessoa. | Proposta |
 | CFG-12 | A seção Foguinho guarda a meta (`RNK-10`) e vale para todo o time. Só o admin vê e muda. | Proposta |
 | CFG-11 | Só o admin vê a seção Integrações. | Proposta |
+| CFG-14 | A foto do perfil aceita PNG, JPG ou WebP, com até 2 MB. | Decidida |
 
 ## Dashboard
 

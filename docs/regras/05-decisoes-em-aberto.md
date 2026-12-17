@@ -91,3 +91,8 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 72 | O sistema tem um Dashboard, em primeiro no menu. | 16/12/2026 |
 | 73 | O dev também tem um Dashboard, só com os dados dele. | 16/12/2026 |
 | 74 | Ao tirar alguém do time, abre em seguida um modal para o admin escolher para qual dev vão as tarefas pendentes. | 16/12/2026 |
+| 75 | O contrato da API está aprovado, em `docs/api`. | 16/12/2026 |
+| 76 | O admin não inicia a tarefa de outra pessoa. | 16/12/2026 |
+| 77 | O projeto pessoal é sempre de quem cria. | 16/12/2026 |
+| 78 | Quando alguém sai do time, as tarefas pessoais ficam guardadas e as não aprovadas vão para o dev escolhido. | 16/12/2026 |
+| 79 | O primeiro login com o Google apaga a senha que a conta tinha. | 16/12/2026 |

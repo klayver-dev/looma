@@ -35,6 +35,8 @@ Cadastra → entra sem time → admin convida pelo e-mail → aceita → vê as 
 | ACE-16 | Se a pessoa voltar ao time com a mesma conta, o histórico antigo continua ligado a ela. | Decidida |
 | ACE-13 | A primeira versão tem um time só, o meu, mas o sistema já fica preparado para ter outros. | Decidida |
 | ACE-14 | Dá para entrar com a conta Google ou com e-mail e senha. O mesmo e-mail é sempre a mesma conta. | Decidida |
+| ACE-27 | No primeiro login com o Google em uma conta criada com senha, a senha antiga é apagada e as sessões abertas são encerradas. Assim, quem cadastrou o e-mail de outra pessoa perde o acesso. | Decidida |
+| ACE-28 | O código de recuperação é bloqueado depois de 5 erros. | Decidida |
 
 ## Fica para depois
 

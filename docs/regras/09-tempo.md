@@ -24,6 +24,7 @@ Iniciar → contando → Finalizar
 | TMP-10 | Se a tarefa for reaberta e iniciada de novo, o tempo novo soma com o anterior. | Proposta |
 | TMP-12 | O tempo não muda os pontos nem a posição no ranking. | Proposta |
 | TMP-13 | O dev vê as tarefas dos outros, mas só o próprio tempo. O admin vê o tempo de todos. | Decidida |
+| TMP-18 | O admin só altera o tempo de uma tarefa quando ele está parado. | Decidida |
 
 Regras removidas: `TMP-04` (pausar), `TMP-05` (uma tarefa por vez) e `TMP-07` (tempo em validação).
 
