@@ -39,6 +39,16 @@ export function useMemberAnalysis(personId: string, range: DayRange) {
   });
 }
 
+/** Conta na hora, porque as tarefas mudam enquanto a tela está aberta. */
+export function useMemberRemoval(personId: string) {
+  return useQuery({
+    queryKey: teamKeys.removal(personId),
+    queryFn: () => teamService.getRemoval(personId),
+    staleTime: 0,
+    gcTime: 0,
+  });
+}
+
 export function useExportMemberStats() {
   return useMutation({
     mutationFn: teamService.exportStats,

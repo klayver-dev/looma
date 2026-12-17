@@ -5,6 +5,8 @@ import type {
   Level,
   Member,
   MemberAnalysis,
+  MemberRemovalInput,
+  MemberRemovalPreview,
   MemberStats,
 } from "@/types/api";
 import type { MemberStatsQuery } from "@/types/member-stats-query";
@@ -64,6 +66,22 @@ export const teamService = {
       { level },
     );
     return data;
+  },
+
+  /** Tarefas que precisam de outro responsável quando a pessoa sai. */
+  async getRemoval(personId: string): Promise<MemberRemovalPreview> {
+    const { data } = await apiClient.get<MemberRemovalPreview>(
+      `/team/members/${personId}/removal`,
+    );
+    return data;
+  },
+
+  /** Tira do time e passa as tarefas pendentes adiante (PES-19). */
+  async removeMember(
+    personId: string,
+    input: MemberRemovalInput,
+  ): Promise<void> {
+    await apiClient.post(`/team/members/${personId}/removal`, input);
   },
 
   /** Convida pelo e-mail quem já se cadastrou (ACE-04). */

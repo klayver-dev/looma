@@ -34,3 +34,13 @@ export function useChangeLevel() {
     onSuccess: () => queryClient.invalidateQueries(),
   });
 }
+
+/** As tarefas mudam de responsável, então tudo é buscado de novo. */
+export function useRemoveMember(personId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (reassignTo: string | null) =>
+      teamService.removeMember(personId, { reassignTo }),
+    onSuccess: () => void queryClient.invalidateQueries(),
+  });
+}
