@@ -7,8 +7,8 @@ import { PersonFilter } from "@/components/tasks/person-filter";
 import { StatusTabs } from "@/components/tasks/status-tabs";
 import { TaskFiltersBar } from "@/components/tasks/task-filters-bar";
 import { TaskGroups } from "@/components/tasks/task-groups";
+import { TaskKanban } from "@/components/tasks/task-kanban";
 import { TaskTable } from "@/components/tasks/task-table";
-import { EmptyState } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
 import { useSession } from "@/contexts/session-context";
 import { useTaskFilters } from "@/hooks/tasks/use-task-filters";
@@ -67,7 +67,7 @@ export function TasksScreen() {
       ) : view === "cards" ? (
         <TaskGroups filters={filters} statusId={statusId} />
       ) : (
-        <EmptyState>Esta visão está a caminho.</EmptyState>
+        <TaskKanban filters={filters} statusId={statusId} />
       )}
     </>
   );

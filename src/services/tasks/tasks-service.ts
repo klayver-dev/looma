@@ -1,5 +1,5 @@
 import { apiClient } from "@/services/api/api-client";
-import type { StatusCount, TaskListItem } from "@/types/api";
+import type { StatusCount, Task, TaskListItem } from "@/types/api";
 import type { Page } from "@/types/pagination";
 import type { TaskFilters, TaskListQuery } from "@/types/task-filters";
 
@@ -23,6 +23,23 @@ export const tasksService = {
     const { data } = await apiClient.get<Blob>("/tasks/export", {
       params: { ...query, page: undefined, pageSize: undefined },
       responseType: "blob",
+    });
+    return data;
+  },
+
+  async approve(number: number): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/approve`);
+    return data;
+  },
+
+  async start(number: number): Promise<Task> {
+    const { data } = await apiClient.post<Task>(`/tasks/${number}/start`);
+    return data;
+  },
+
+  async changeStatus(number: number, statusId: string): Promise<Task> {
+    const { data } = await apiClient.put<Task>(`/tasks/${number}/status`, {
+      statusId,
     });
     return data;
   },
