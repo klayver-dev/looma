@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { LoadError } from "@/components/common/load-error";
 import { ExternalLink, Markdown } from "@/components/common/markdown";
+import { EditTaskButton } from "@/components/tasks/edit-task-button";
 import { TaskBranch } from "@/components/tasks/task-branch";
 import { TaskFacts } from "@/components/tasks/task-facts";
 import { TaskHistory } from "@/components/tasks/task-history";
@@ -97,6 +98,9 @@ function TaskDetails({ task }: { task: Task }) {
       <aside className="min-w-0 border-line bg-background px-5 pt-[18px] pb-6 max-md:order-first max-md:border-b md:border-l">
         <TaskFacts task={task} />
         <TaskBranch task={task} />
+        <div className="mt-4 flex flex-wrap gap-2">
+          <EditTaskButton task={task} />
+        </div>
       </aside>
     </div>
   );
