@@ -1,6 +1,7 @@
 import {
   FlameIcon,
   LockKeyholeIcon,
+  PlugIcon,
   SparklesIcon,
   TagIcon,
   UserIcon,
@@ -50,6 +51,13 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     label: "Status",
     icon: TagIcon,
     keywords: "cor nome criar coluna kanban",
+    adminOnly: true,
+  },
+  {
+    href: ROUTES.settingsIntegrations,
+    label: "Integrações",
+    icon: PlugIcon,
+    keywords: "github whatsapp slack conectar",
     adminOnly: true,
   },
 ];
