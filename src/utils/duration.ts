@@ -13,6 +13,10 @@ function join(main: string, rest: number, unit: string) {
   return rest ? `${main} ${rest}${unit}` : main;
 }
 
+/** Só em horas, com uma casa: 3,5h. Usado nos gráficos. */
+export const formatHours = (seconds: number) =>
+  `${(seconds / 3600).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}h`;
+
 interface Timed {
   timeSpentSeconds: number | null;
   startedAt: string | null;

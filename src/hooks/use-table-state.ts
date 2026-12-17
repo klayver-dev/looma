@@ -8,7 +8,11 @@ import type {
   TableQuery,
   TableState,
 } from "@/types/table";
-import { parseCondition, serializeCondition } from "@/utils/table-conditions";
+import {
+  parseCondition,
+  serializeCondition,
+  toApiCondition,
+} from "@/utils/table-conditions";
 
 export const PAGE_SIZES: readonly PageSize[] = [10, 25, 50, 100];
 
@@ -38,7 +42,9 @@ export function useTableState(fields: readonly TableField[]) {
     sort: state.sort ? [state.sort] : undefined,
     page: state.page,
     pageSize: state.pageSize,
-    condition: filtering ? state.conditions.map(serializeCondition) : undefined,
+    condition: filtering
+      ? state.conditions.map((condition) => toApiCondition(condition, fields))
+      : undefined,
     match: filtering ? state.match : undefined,
   };
 
