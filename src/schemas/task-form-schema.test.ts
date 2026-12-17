@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { imageProblem, taskFormSchema } from "./task-schema";
+import { taskFormSchema } from "./task-schema";
 
 const VALID = {
   name: "Criar tela de entrada",
@@ -24,13 +24,5 @@ describe("taskFormSchema", () => {
   it("mostra os outros erros junto com o do SP", () => {
     const { error } = schema.safeParse({ ...VALID, name: "curto." });
     expect(error?.issues.map(({ path }) => path[0])).toContain("name");
-  });
-});
-
-describe("imageProblem (TAR-16)", () => {
-  it("aceita só PNG, JPG e WebP de até 10 MB", () => {
-    expect(imageProblem({ type: "image/webp", size: 10 })).toBeNull();
-    expect(imageProblem({ type: "image/svg+xml", size: 10 })).toMatch("PNG");
-    expect(imageProblem({ type: "image/png", size: 11e6 })).toMatch("10 MB");
   });
 });

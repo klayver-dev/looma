@@ -13,11 +13,8 @@ import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { useUploadImage } from "@/hooks/files/use-upload-image";
 import { cn } from "@/lib/utils";
-import {
-  DESCRIPTION_IMAGE_TYPES,
-  imageProblem,
-} from "@/schemas/task-schema";
 import { errorMessage } from "@/services/api/api-error";
+import { IMAGE_ACCEPT, imageProblem } from "@/utils/image-file";
 import { storedFileId } from "@/utils/stored-file";
 import { DESCRIPTION_TEMPLATE, restoreLabels } from "@/utils/task-description";
 
@@ -29,6 +26,7 @@ interface DescriptionFieldProps {
   onUploading: (uploading: boolean) => void;
 }
 
+const MAX_MEGABYTES = 10;
 const IMAGES = /!\[[^\]]*\]\(([^\s)]+)\)/g;
 
 /** Descrição com os três rótulos fixos e imagens (TAR-07 a TAR-24). */
@@ -58,7 +56,7 @@ export function DescriptionField({
     onUploading(true);
     try {
       for (const file of files) {
-        const reason = imageProblem(file);
+        const reason = imageProblem(file, MAX_MEGABYTES);
         if (reason) {
           setProblem(reason);
           continue;
@@ -142,7 +140,7 @@ export function DescriptionField({
         type="file"
         hidden
         multiple
-        accept={DESCRIPTION_IMAGE_TYPES.join(",")}
+        accept={IMAGE_ACCEPT}
         onChange={(event) => {
           void addImages([...(event.target.files ?? [])]);
           event.target.value = "";
