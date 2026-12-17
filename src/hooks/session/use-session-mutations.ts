@@ -8,7 +8,7 @@ import {
 
 import { sessionKeys } from "@/hooks/session/session-query-keys";
 import { sessionService } from "@/services/session/session-service";
-import type { Me } from "@/types/api";
+import type { Me, Preferences } from "@/types/api";
 
 const isOtherData = ({ queryKey }: Query) => queryKey[0] !== sessionKeys.me[0];
 
@@ -37,6 +37,29 @@ export function useLogout() {
       queryClient.removeQueries({ predicate: isOtherData });
       // Sem sessão, a proteção das telas leva para a entrada.
       return queryClient.resetQueries({ queryKey: sessionKeys.me });
+    },
+  });
+}
+
+/** Guarda as preferências. A tela muda na hora e volta atrás se não der certo. */
+export function useSavePreferences() {
+  const queryClient = useQueryClient();
+  const apply = (preferences: Preferences) =>
+    queryClient.setQueryData<Me>(
+      sessionKeys.me,
+      (me) => me && { ...me, preferences },
+    );
+
+  return useMutation({
+    mutationFn: sessionService.savePreferences,
+    onMutate: (preferences) => {
+      const previous = queryClient.getQueryData<Me>(sessionKeys.me);
+      apply(preferences);
+      return previous?.preferences;
+    },
+    onSuccess: apply,
+    onError: (_error, _input, previous) => {
+      if (previous) apply(previous);
     },
   });
 }

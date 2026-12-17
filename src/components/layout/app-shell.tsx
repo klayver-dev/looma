@@ -1,0 +1,58 @@
+"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+import { LoadError } from "@/components/common/load-error";
+import { AppShellSkeleton } from "@/components/layout/app-shell-skeleton";
+import { Sidebar } from "@/components/layout/sidebar";
+import { SessionProvider } from "@/contexts/session-context";
+import { useMe } from "@/hooks/session/use-session-queries";
+import { ROUTES } from "@/lib/routes";
+import { hasErrorCode } from "@/services/api/api-error";
+import type { Me } from "@/types/api";
+import type { MemberMe } from "@/types/session";
+
+const isMember = (me: Me): me is MemberMe => me.membership !== null;
+
+/**
+ * Estrutura das telas do time. Quem não entrou vai para a entrada, e quem está
+ * sem time, para a espera. É só conforto: quem protege os dados é a API.
+ */
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { data: me, error, refetch } = useMe();
+
+  const signedOut = hasErrorCode(error, "UNAUTHENTICATED");
+  const noTeam = !signedOut && me !== undefined && !isMember(me);
+
+  useEffect(() => {
+    if (signedOut) {
+      const path = `${pathname}${window.location.search}`;
+      const query = path === "/" ? "" : `?voltar=${encodeURIComponent(path)}`;
+      router.replace(`${ROUTES.login}${query}`);
+    } else if (noTeam) router.replace(ROUTES.noTeam);
+  }, [signedOut, noTeam, pathname, router]);
+
+  if (signedOut || noTeam) return <AppShellSkeleton />;
+  if (!me || !isMember(me)) {
+    if (!error) return <AppShellSkeleton />;
+    return (
+      <main className="mx-auto w-full max-w-lg p-6">
+        <LoadError error={error} onRetry={() => void refetch()} />
+      </main>
+    );
+  }
+
+  return (
+    <SessionProvider me={me}>
+      <div className="flex min-h-dvh">
+        <Sidebar />
+        <main className="@container flex min-w-0 flex-1 flex-col">
+          {children}
+        </main>
+      </div>
+    </SessionProvider>
+  );
+}

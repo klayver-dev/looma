@@ -1,5 +1,5 @@
 import { apiClient } from "@/services/api/api-client";
-import type { LoginInput, Me } from "@/types/api";
+import type { LoginInput, Me, Preferences } from "@/types/api";
 
 export const sessionService = {
   async getMe(): Promise<Me> {
@@ -14,5 +14,10 @@ export const sessionService = {
 
   async logout(): Promise<void> {
     await apiClient.post("/auth/logout");
+  },
+
+  async savePreferences(input: Preferences): Promise<Preferences> {
+    const { data } = await apiClient.put<Preferences>("/me/preferences", input);
+    return data;
   },
 };

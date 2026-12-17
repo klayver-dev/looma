@@ -45,8 +45,8 @@ export function TitledPanel({
 /** Texto de quando não há nada para mostrar. */
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-xl border border-dashed border-line px-5 py-9 text-center text-ink-soft">
+    <div className="rounded-xl border border-dashed border-line px-5 py-9 text-center text-ink-soft">
       {children}
-    </p>
+    </div>
   );
 }
