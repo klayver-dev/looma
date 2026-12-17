@@ -18,7 +18,7 @@ export function Toaster() {
         unstyled: true,
         classNames: {
           toast:
-            "mx-auto flex w-fit max-w-[calc(100vw-32px)] items-center gap-2.5 rounded-[10px] bg-ink px-4 py-2.5 text-sm text-page shadow-lg [&_[data-icon]]:hidden",
+            "mx-auto flex w-fit max-w-[calc(100vw-32px)] items-center gap-2.5 rounded-[10px] bg-ink px-4 py-2.5 font-sans text-sm text-page shadow-lg [&_[data-icon]]:hidden",
           actionButton:
             "cursor-pointer rounded-md font-semibold underline underline-offset-2",
         },
