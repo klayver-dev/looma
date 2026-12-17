@@ -5,7 +5,6 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 
 import { LoadError } from "@/components/common/load-error";
-import { ExampleSwitcher } from "@/components/layout/example-switcher";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -105,9 +104,6 @@ export function NoTeamScreen() {
           Sair
         </Button>
       </p>
-      <div className="mt-8 empty:hidden">
-        <ExampleSwitcher />
-      </div>
     </>
   );
 }

@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
-import { ExampleSwitcher } from "@/components/layout/example-switcher";
 import {
   ADMIN_ITEMS,
   isCurrent,
@@ -136,7 +135,6 @@ export function BottomBar() {
                   );
                 })}
               </ul>
-              <ExampleSwitcher />
             </Popover.Popup>
           </Popover.Positioner>
         </Popover.Portal>

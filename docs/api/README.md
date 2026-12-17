@@ -4,7 +4,7 @@
 
 - [openapi.json](openapi.json) é o contrato completo: campos, tipos, erros e regras de cada endpoint. Se este texto divergir dele, vale o `openapi.json`.
 - As regras de negócio continuam em [docs/regras](../regras/README.md). Cada endpoint cita os códigos de onde saiu.
-- Telas, mocks, tipos e backend seguem este contrato. Para mudar, atualize primeiro o `openapi.json` e veja quem usa.
+- Telas, tipos e backend seguem este contrato. Para mudar, atualize primeiro o `openapi.json` e veja quem usa.
 
 ## Decisões aprovadas
 
