@@ -10,6 +10,13 @@ const FUNCTION_TEXTS: Record<StatusFunction, string> = {
   canceled: "Não será feita.",
 };
 
+/** As etapas com que o time começa (FLX-22). Com outro nome, vale o texto geral. */
+const STEP_TEXTS: Partial<Record<string, string>> = {
+  Parado: "Travou no meio.",
+  Aguardando: "Espera alguém, como a revisão da PR ou o teste.",
+  "Aguardando deploy": "Terminou e falta subir para homologação.",
+};
+
 export const COLOR_LABELS: Record<Color, string> = {
   gray: "Cinza",
   blue: "Azul",
@@ -33,5 +40,6 @@ export function statusText(
 ): string {
   if (status.fixed) return FUNCTION_TEXTS[status.function];
   const base = baseStatus(statuses, status);
-  return `Etapa criada por você. Conta como ${base?.name ?? "outro status"}.`;
+  const text = STEP_TEXTS[status.name] ?? "Etapa criada por você.";
+  return `${text} Conta como ${base?.name ?? "outro status"}.`;
 }

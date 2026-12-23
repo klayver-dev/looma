@@ -36,8 +36,33 @@ export const useRejectTask = (number: number) =>
 export const useResubmitTask = (number: number) =>
   useTaskAction(() => tasksService.resubmit(number));
 
-export const useStartTask = (number: number) =>
-  useTaskAction(() => tasksService.start(number));
+/** Inicia e já deixa o comando da branch copiado (BRA-16). */
+export function useStartTask({
+  number,
+  branch,
+}: Pick<Task, "number" | "branch">) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      // Copia antes de chamar a API: alguns navegadores só deixam logo no clique.
+      const copied = branch
+        ? await navigator.clipboard.writeText(branch.command).then(
+            () => true,
+            () => false,
+          )
+        : false;
+      const task = await tasksService.start(number);
+      // Copiar grava o nome da branch (BRA-08). Se falhar, a tarefa já começou.
+      if (copied && !branch?.saved)
+        await tasksService.saveBranch(number).catch(() => undefined);
+      return { task, copied };
+    },
+    onSuccess: ({ task }) => {
+      queryClient.setQueryData(tasksKeys.detail(number), task);
+      void queryClient.invalidateQueries();
+    },
+  });
+}
 
 export const useChangeStatus = (number: number) =>
   useTaskAction((statusId: string) =>
@@ -70,7 +95,9 @@ export function useDeleteTask(number: number) {
       // A tarefa não existe mais, então não adianta buscar de novo.
       void queryClient.invalidateQueries({
         predicate: ({ queryKey }) =>
-          !deleted.some((key) => key.every((part, at) => part === queryKey[at])),
+          !deleted.some((key) =>
+            key.every((part, at) => part === queryKey[at]),
+          ),
       });
     },
   });

@@ -7,23 +7,34 @@ import {
 import { ProjectsPanel } from "@/components/dashboard/projects-panel";
 import { TeamNowPanel } from "@/components/dashboard/team-now-panel";
 import { WeeklyDeliveries } from "@/components/dashboard/weekly-deliveries";
+import { useNeedsApproval } from "@/hooks/statuses/use-needs-approval";
 import type { AdminDashboard as AdminDashboardData } from "@/types/api";
 
 /** Visão do time todo (TEL-78 e TEL-79). */
 export function AdminDashboard({ data }: { data: AdminDashboardData }) {
+  const needsApproval = useNeedsApproval();
   return (
     <DashboardLayout
       metrics={
         <>
           <MonthMetrics data={data} />
-          <StatusMetric
-            label="Esperando aprovação"
-            value={data.awaitingApproval}
-            detail={
-              data.awaitingApproval ? "clique para ver" : "nada para aprovar"
-            }
-            statusFunction="pending_approval"
-          />
+          {needsApproval ? (
+            <StatusMetric
+              label="Esperando aprovação"
+              value={data.awaitingApproval}
+              detail={
+                data.awaitingApproval ? "clique para ver" : "nada para aprovar"
+              }
+              statusFunction="pending_approval"
+            />
+          ) : (
+            <StatusMetric
+              label="A fazer"
+              value={data.todo}
+              detail={data.todo ? "clique para ver" : "nada na fila"}
+              statusFunction="todo"
+            />
+          )}
         </>
       }
     >

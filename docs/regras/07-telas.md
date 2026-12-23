@@ -41,10 +41,11 @@ Valem para todas as telas.
 | CFG-05 | Quem entra só com o Google pode criar uma senha nessa mesma tela, sem informar a atual. | Proposta |
 | CFG-02 | Configurações tem também o perfil (nome, foto e WhatsApp) e o botão Sair. | Proposta |
 | CFG-06 | Configurações tem um menu próprio à esquerda, com as seções Meu perfil, Senha, Aparência, Instalar, Foguinho, Status e Integrações, e uma busca. | Decidida |
+| CFG-16 | Em tela estreita, o menu de Configurações não vira uma faixa no topo: a lista das seções abre pelo título da tela. | Decidida |
 | CFG-07 | O tema pode ser Claro, Escuro ou Igual ao computador. Quem nunca escolheu começa no Escuro. | Proposta |
 | CFG-08 | Em Aparência, a pessoa escolhe também se o menu fica recolhido, como a tela Tarefas abre e o espaço entre as linhas das tabelas. | Proposta |
 | CFG-09 | A mudança de aparência aparece na hora, mas só fica guardada ao salvar. Vale só para a própria pessoa. | Proposta |
-| CFG-10 | A seção Integrações já existe, mas nada conecta na primeira versão: tudo aparece como Em breve. | Decidida |
+| CFG-10 | A seção Integrações conecta o Claude (`INT-01`). GitHub e Slack aparecem como Em breve. | Decidida |
 | CFG-13 | O admin cadastra ali os feriados do time e as férias de cada pessoa. | Proposta |
 | CFG-12 | A seção Foguinho guarda a meta (`RNK-10`) e vale para todo o time. Só o admin vê e muda. | Proposta |
 | CFG-11 | Só o admin vê a seção Integrações. | Proposta |
@@ -78,6 +79,7 @@ Valem para todas as telas.
 | TEL-74 | Ao clicar em uma pessoa, um anel gira em volta da foto dela até as tarefas carregarem. | Decidida |
 | TEL-75 | A pessoa logada aparece com o próprio nome, nunca como "Eu" ou "Você". | Decidida |
 | TEL-05 | Cada linha mostra ID, nome com prefixo, responsável, projeto, tipo, prioridade, status e SP. | Proposta |
+| TEL-86 | A última coluna da lista é Ações, com um menu para ver, editar, cancelar e excluir. Só aparece o que a pessoa pode fazer. | Decidida |
 | TEL-38 | A pessoa escolhe como ver as tarefas: Lista, Kanban ou Cartões. | Decidida |
 | TEL-39 | No Kanban, arrastar o cartão faz o mesmo que os botões da tarefa e segue as mesmas permissões. Arrastar para Concluída abre o modal de finalização. | Proposta |
 | TEL-40 | Abas mostram cada status com a quantidade de tarefas. Clicar em uma filtra por ele. | Proposta |
@@ -97,7 +99,9 @@ Não há agrupamento por sprint na primeira versão (Decidida).
 | --- | --- | --- |
 | TEL-08 | Clicar na tarefa abre um modal com os dados e a descrição completa. | Decidida |
 | TEL-09 | O modal mostra quem criou e quem é o responsável, e permite transferir, conforme `PES-08`. | Decidida |
-| TEL-10 | O modal tem a área da branch, descrita em [08-branch.md](08-branch.md). | Decidida |
+| TEL-10 | No topo do modal fica o comando da branch, em uma faixa com o ícone de copiar, conforme [08-branch.md](08-branch.md). | Decidida |
+| TEL-87 | O modal mostra pouca informação. ID, projeto, tipo e quem criou ficam em uma linha embaixo do nome. Ao lado da descrição ficam só o status, o responsável, a prioridade, o SP e o tempo. | Decidida |
+| TEL-88 | Editar, cancelar e excluir ficam em um menu ao lado do X, para também funcionar no Kanban e em Cartões. | Proposta |
 | TEL-11 | O modal mostra só as ações que o nível da pessoa permite (`PES-13`). | Proposta |
 | TEL-12 | O modal mostra o histórico de status, responsável e SP. | Proposta |
 | TEL-13 | Cada tarefa tem um link próprio, que abre direto no modal dela. | Proposta |

@@ -1,6 +1,6 @@
 /** Explicações dos "?" que aparecem em mais de uma tela (VIS-15). */
 export const DELIVERY_HELP =
-  "Tarefas concluídas divididas pelas aprovadas. Aguardando aprovação, recusadas e canceladas não entram.";
+  "Tarefas concluídas divididas por todas as liberadas. As canceladas não entram.";
 
 export const AVERAGE_TIME_HELP =
   "A soma do tempo das tarefas concluídas dividida pela quantidade delas. Tarefas grandes puxam esse número para cima.";

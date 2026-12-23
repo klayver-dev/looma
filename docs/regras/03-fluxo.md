@@ -6,24 +6,27 @@ Toda tarefa tem um status. Os nomes e as cores abaixo são os iniciais, com base
 
 | Status | Cor | Significado | No monday hoje |
 | --- | --- | --- | --- |
-| Aguardando aprovação | Amarelo | Criada por dev, o admin ainda não avaliou | Aguardando |
-| Recusada | Vermelho | O admin não aprovou | Não tem |
 | A fazer | Cinza | Liberada, ainda não começou | S/S |
-| Iniciada | Azul | O dev está fazendo, com o tempo contando | Iniciado |
-| Concluída | Verde | O dev finalizou, pontos contados | Concluído |
-| Cancelada | Marrom | Não será feita | Cancelado |
-
-"Parado" e "Aguardando deploy" não são usados.
+| Iniciado | Azul | O dev está fazendo, com o tempo contando | Iniciado |
+| Parado | Vermelho | Travou no meio | Parado |
+| Aguardando | Laranja | Espera alguém, como a revisão da PR ou o teste | Aguardando |
+| Aguardando deploy | Ciano | Terminada, falta subir para homologação | Aguardando deploy |
+| Concluído | Verde | O dev finalizou, pontos contados | Concluído |
+| Cancelado | Marrom | Não será feita | Cancelado |
 
 ```text
-A fazer → Iniciada → Concluída
+A fazer → Iniciado → Aguardando → Aguardando deploy → Concluído
 ```
+
+O caminho acima é o comum, mas não é obrigatório: dá para finalizar a partir de qualquer etapa que conta como Iniciado.
+
+No resto das regras, "Iniciada", "Concluída", e "Cancelada" são a tarefa nesses status.
 
 ## Regras
 
 | Código | Regra | Origem |
 | --- | --- | --- |
-| FLX-01 | Tarefa criada por admin nasce em A fazer; criada por dev, em Aguardando aprovação. | Proposta |
+| FLX-01 | Toda tarefa nasce em A fazer, criada por admin ou por dev. | Decidida |
 | FLX-02 | Depois de aprovada, o admin pode mover a tarefa de A fazer em diante para qualquer status, inclusive voltar ou pular etapas. Para Iniciada, vale `FLX-20`. | Proposta |
 | FLX-03 | Ao entrar em Concluída, o sistema grava a data de conclusão. | Proposta |
 | FLX-04 | Ao sair de Concluída (tarefa reaberta), a data de conclusão é apagada. | Proposta |
@@ -31,7 +34,7 @@ A fazer → Iniciada → Concluída
 | FLX-07 | O dev só inicia e finaliza as próprias tarefas. Iniciar leva para Iniciada; finalizar leva para Concluída. | Decidida |
 | FLX-08 | O próprio dev conclui as tarefas dele ao finalizar, sem aprovação do admin nem do GitHub. | Decidida |
 | FLX-09 | Só o admin reabre tarefa. Os pontos seguem `PTS-04`. | Proposta |
-| FLX-10 | Só o admin cancela. | Proposta |
+| FLX-10 | O admin cancela qualquer tarefa. O dev cancela a que ele criou, enquanto ela está em A fazer. | Proposta |
 | FLX-11 | O cliente não participa do fluxo. Ele aprova antes de a tarefa ser criada ou quando vê o resultado em homologação. | Decidida |
 | FLX-12 | Ajuste pedido pelo cliente na homologação vira uma tarefa nova, do tipo Ajuste, com SP próprio. | Decidida |
 | FLX-20 | O admin não inicia a tarefa de outra pessoa. Só o responsável inicia. | Decidida |
@@ -43,7 +46,8 @@ A fazer → Iniciada → Concluída
 | --- | --- | --- |
 | FLX-13 | Os nomes e as cores dos status são cadastrados em Configurações, sem mexer no código. | Decidida |
 | FLX-14 | Só o admin cria e edita status. | Proposta |
-| FLX-15 | Os seis status iniciais têm função fixa: dá para mudar nome e cor, mas não apagar. | Proposta |
+| FLX-15 | Quatro status têm função fixa: A fazer, Iniciado, Concluído e Cancelado. Dá para mudar nome e cor, mas não apagar. | Proposta |
+| FLX-22 | O time já começa com Parado, Aguardando e Aguardando deploy, que contam como Iniciado. | Decidida |
 | FLX-16 | Um status novo conta como A fazer ou como Iniciada. Em um que conta como Iniciada, o tempo continua correndo. | Proposta |
 | FLX-17 | O responsável ou o admin troca a tarefa entre status que contam como o mesmo, no modal ou arrastando no Kanban. | Proposta |
 | FLX-18 | Apagar um status criado devolve as tarefas dele para o status com que ele contava. | Proposta |
@@ -55,7 +59,7 @@ Antes de finalizar, o dev confere o "Como validar" da descrição. Se o admin ac
 
 ## Aprovação
 
-Tarefa criada por dev só entra no fluxo depois que o admin aprova.
+Está **desligada**: o dev cria a tarefa e já pode começar (`APR-10`). As regras de `APR-01` a `APR-09` só valem se ela for ligada de novo.
 
 ```text
 Dev cria → Aguardando aprovação → aprovada → A fazer
@@ -64,12 +68,13 @@ Dev cria → Aguardando aprovação → aprovada → A fazer
 
 | Código | Regra | Origem |
 | --- | --- | --- |
+| APR-10 | O time só usa a aprovação se tiver os status Aguardando aprovação e Recusado. O time começa sem eles. | Decidida |
 | APR-01 | O dev pode criar tarefa, mas ela precisa ser aprovada pelo admin. | Decidida |
 | APR-02 | Tarefa criada por admin não passa por aprovação. | Proposta |
 | APR-03 | O dev escolhe o SP ao criar a tarefa. Na aprovação, o admin vê o SP e só aprova ou recusa, sem precisar escolher nada. | Decidida |
 | APR-04 | Enquanto não é aprovada, a tarefa não pode ser transferida, não tem branch e não entra nos pontos pendentes. A exceção é `PES-21`. | Proposta |
 | APR-05 | Para recusar, o admin informa o motivo, e o dev vê esse motivo na tarefa. | Decidida |
-| APR-06 | O dev pode editar a tarefa que criou enquanto ela está Aguardando aprovação ou Recusada. Depois de aprovada, só o admin edita. | Proposta |
+| APR-06 | O dev pode editar a tarefa que criou até ela ser concluída ou cancelada. O SP, só o admin muda (`PTS-10`). Vale também com a aprovação desligada. | Decidida |
 | APR-07 | Tarefa recusada pode ser corrigida e reenviada, e volta para Aguardando aprovação. | Decidida |
 | APR-08 | Tarefa não aprovada só aparece para quem criou e para os admins. | Proposta |
 | APR-09 | O histórico guarda quem aprovou ou recusou e quando. | Proposta |

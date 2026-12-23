@@ -10,6 +10,7 @@ import {
   StatusChip,
   TypeChip,
 } from "@/components/tasks/task-chips";
+import { TaskMenu } from "@/components/tasks/task-menu";
 import { TaskTitle } from "@/components/tasks/task-title";
 import { Tag } from "@/components/ui/chip";
 import { useSession } from "@/contexts/session-context";
@@ -112,6 +113,14 @@ export function TaskTable({
         const seconds = elapsedSeconds(task, now);
         return seconds === null ? "-" : formatDuration(seconds);
       },
+    },
+    {
+      id: "actions",
+      label: "Ações",
+      align: "right",
+      render: (task) => (
+        <TaskMenu task={task} onOpen={() => setOpenTask(task.number)} />
+      ),
     },
   ];
 

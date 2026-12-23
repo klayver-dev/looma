@@ -1,6 +1,6 @@
 # Tarefas
 
-Quem pode criar e editar está em [06-pessoas.md](06-pessoas.md). Tarefa criada por dev passa por aprovação, descrita em [03-fluxo.md](03-fluxo.md).
+Quem pode criar e editar está em [06-pessoas.md](06-pessoas.md). Os status estão em [03-fluxo.md](03-fluxo.md).
 
 ## Campos do formulário
 
@@ -9,7 +9,7 @@ Quem pode criar e editar está em [06-pessoas.md](06-pessoas.md). Tarefa criada 
 | Tarefa | Sim | Texto de 15 a 80 caracteres |
 | Camada | Não | `[APP]`, `[WEB]`, `[BO]`, `[API]`, `[V2]` |
 | Tipo | Sim | Melhoria, Feature, Bug, Ajuste |
-| Descrição | Sim | Texto formatado e imagens, no padrão abaixo |
+| Descrição | Sim; em Ajuste, não | Texto formatado e imagens, no modelo do tipo |
 | Projeto | Sim | Projetos ativos que a pessoa pode ver |
 | SP | Sim, escolhido por quem cria; não aparece em projeto pessoal | Escala em [04-pontos.md](04-pontos.md) |
 | Prioridade | Sim | Alta, Média, Baixa; já vem como Média |
@@ -55,22 +55,26 @@ As definições abaixo são propostas, para não haver dúvida na hora de escolh
 | --- | --- | --- |
 | TAR-19 | Toda tarefa tem uma prioridade. | Decidida |
 | TAR-20 | As prioridades são Alta, Média e Baixa. A tarefa nasce como Média. | Proposta |
-| TAR-21 | O admin define e muda a prioridade. Em tarefa criada por dev, ele confirma ao aprovar. | Proposta |
+| TAR-21 | O admin define e muda a prioridade. Quem cria a tarefa também escolhe. | Proposta |
 
 ## Descrição
 
 | Código | Regra | Origem |
 | --- | --- | --- |
-| TAR-07 | O campo já abre com os três rótulos preenchidos, para qualquer pessoa e qualquer tipo de tarefa. | Decidida |
-| TAR-08 | Toda tarefa segue esse padrão, e os três rótulos precisam ter texto. | Decidida |
-| TAR-23 | O campo nunca fica vazio: se a pessoa apagar tudo, os três rótulos voltam na hora. | Decidida |
+| TAR-07 | O campo já abre com os rótulos do tipo escolhido. | Decidida |
+| TAR-08 | Em Feature, Melhoria e Bug, todos os rótulos do modelo precisam ter texto. | Decidida |
+| TAR-25 | Em Ajuste, a descrição é livre e opcional, sem rótulos. | Decidida |
+| TAR-26 | Ao trocar o tipo, o modelo muda e o que já foi escrito fica no começo do campo. | Proposta |
+| TAR-23 | Fora do Ajuste, o campo nunca fica vazio: se a pessoa apagar tudo, os rótulos voltam na hora. | Decidida |
 | TAR-24 | Se a pessoa apagar só um rótulo, ele volta no lugar dele quando ela sai do campo, sem mexer no resto do texto. | Proposta |
 | TAR-10 | Deixar só os rótulos, sem texto, equivale a descrição vazia. | Proposta |
-| TAR-14 | A descrição aceita imagens. | Decidida |
+| TAR-14 | A descrição aceita uma ou mais imagens, em qualquer tipo. Elas são opcionais. | Decidida |
 | TAR-15 | A descrição aceita títulos, negrito, listas, listas dentro de listas, caixas de marcar e trechos de código. | Proposta |
 | TAR-16 | A imagem pode ser colada, arrastada ou escolhida do computador, em PNG, JPG ou WebP, com até 10 MB. | Proposta |
 
-### Padrão da descrição
+### Modelos da descrição
+
+**Feature e Melhoria**
 
 ```text
 Contexto:
@@ -82,7 +86,18 @@ Como validar:
 - **O que fazer:** o que precisa ser entregue.
 - **Como validar:** como conferir que ficou pronto.
 
-Regras removidas: `TAR-09`, `TAR-17` e `TAR-18` (modelos diferentes por tipo).
+**Bug**
+
+```text
+Onde:
+O que acontece:
+O que deveria acontecer:
+Como reproduzir:
+```
+
+**Ajuste:** texto livre, sem modelo.
+
+Regras removidas: `TAR-09`, `TAR-17` e `TAR-18` (versão antiga dos modelos por tipo).
 
 ## Edição e exclusão
 

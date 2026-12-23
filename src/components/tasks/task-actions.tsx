@@ -9,10 +9,7 @@ import {
 } from "@/components/tasks/approval-actions";
 import { FinishTaskModal } from "@/components/tasks/finish-task-modal";
 import { Button } from "@/components/ui/button";
-import {
-  useReopenTask,
-  useStartTask,
-} from "@/hooks/tasks/use-task-mutations";
+import { useReopenTask, useStartTask } from "@/hooks/tasks/use-task-mutations";
 import { errorMessage } from "@/services/api/api-error";
 import type { Task } from "@/types/api";
 
@@ -25,15 +22,15 @@ export function TaskActions({ task }: { task: Task }) {
     <div className="mb-4 flex flex-col gap-2.5 empty:hidden">
       {can("approve") && <ApprovalButtons number={task.number} />}
       {task.status.function === "rejected" && <RejectedTask task={task} />}
-      {can("start") && <StartButton number={task.number} />}
+      {can("start") && <StartButton task={task} />}
       {can("finish") && <FinishButton task={task} />}
       {can("reopen") && <ReopenButton task={task} />}
     </div>
   );
 }
 
-function StartButton({ number }: { number: number }) {
-  const start = useStartTask(number);
+function StartButton({ task }: { task: Task }) {
+  const start = useStartTask(task);
   return (
     <Button
       size="lg"
@@ -41,12 +38,17 @@ function StartButton({ number }: { number: number }) {
       disabled={start.isPending}
       onClick={() =>
         start.mutate(undefined, {
-          onSuccess: () => toast("Tarefa iniciada. O tempo está contando."),
+          onSuccess: ({ copied }) =>
+            toast(
+              copied
+                ? "Tarefa iniciada e branch copiada."
+                : "Tarefa iniciada. O tempo está contando.",
+            ),
           onError: (error) => toast.error(errorMessage(error)),
         })
       }
     >
-      Iniciar
+      {task.branch ? "Iniciar e copiar branch" : "Iniciar"}
     </Button>
   );
 }

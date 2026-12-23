@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
@@ -17,6 +17,8 @@ import { Select } from "@/components/ui/select";
 import { useSession } from "@/contexts/session-context";
 import { useLayers } from "@/hooks/layers/use-layers-queries";
 import { useProjects } from "@/hooks/projects/use-projects-queries";
+import { useNeedsApproval } from "@/hooks/statuses/use-needs-approval";
+import { useOpenTask } from "@/hooks/tasks/use-open-task";
 import { useCreateTask, useUpdateTask } from "@/hooks/tasks/use-task-mutations";
 import { useNextNumber } from "@/hooks/tasks/use-tasks-queries";
 import { useMembers } from "@/hooks/team/use-team-queries";
@@ -25,7 +27,7 @@ import { cn } from "@/lib/utils";
 import { POINTS, taskFormSchema } from "@/schemas/task-schema";
 import type { Task } from "@/types/api";
 import { branchCommand, branchName } from "@/utils/branch";
-import { DESCRIPTION_TEMPLATE } from "@/utils/task-description";
+import { changeTemplate, descriptionTemplate } from "@/utils/task-description";
 import {
   POINTS_HELP,
   POINTS_OPTIONS,
@@ -65,6 +67,8 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
   const nextNumber = useNextNumber(!task);
   const create = useCreateTask();
   const update = useUpdateTask(task?.number ?? 0);
+  const { setOpenTask } = useOpenTask();
+  const waitsApproval = useNeedsApproval() && !isAdmin;
   const [uploading, setUploading] = useState(false);
 
   const items = projects.data?.items;
@@ -81,6 +85,8 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
     handleSubmit,
     setError,
     setValue,
+    getValues,
+    clearErrors,
     formState: { errors, dirtyFields },
   } = useForm<z.input<Schema>, unknown, z.output<Schema>>({
     resolver: zodResolver(schema),
@@ -88,7 +94,7 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
       name: task?.name ?? "",
       layer: task?.layer ?? null,
       type: task?.type ?? "feature",
-      description: task?.description ?? DESCRIPTION_TEMPLATE,
+      description: task?.description ?? descriptionTemplate("feature"),
       projectId: task?.project.id ?? projectId,
       version: task?.version,
       points: task?.points ?? null,
@@ -96,9 +102,16 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
       assigneeId: task?.assignee.id ?? me.id,
     },
   });
-  const [name, layer, chosenId, version, points] = useWatch({
+  // Com um projeto só, não há o que escolher.
+  const onlyProject = items?.length === 1 ? items[0].id : null;
+  useEffect(() => {
+    if (onlyProject && !getValues("projectId"))
+      setValue("projectId", onlyProject);
+  }, [onlyProject, getValues, setValue]);
+
+  const [name, layer, chosenId, version, points, type] = useWatch({
     control: form,
-    name: ["name", "layer", "projectId", "version", "points"],
+    name: ["name", "layer", "projectId", "version", "points", "type"],
   });
 
   const project = items?.find(({ id }) => id === chosenId);
@@ -115,18 +128,16 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
   const canChangePoints =
     !personal && (!task || (isAdmin && task.status.function !== "done"));
 
-  const command =
-    task?.branch?.saved
-      ? task.branch.command
-      : name.trim() &&
-        branchCommand(
-          branchName({
-            layer: layer ?? null,
-            name,
-            project: project?.name ?? task?.project.name ?? "",
-            number: task?.number ?? nextNumber.data?.number ?? 0,
-          }),
-        );
+  const command = task?.branch?.saved
+    ? task.branch.command
+    : name.trim() &&
+      branchCommand(
+        branchName({
+          layer: layer ?? null,
+          name,
+          number: task?.number ?? nextNumber.data?.number ?? 0,
+        }),
+      );
 
   const submit = handleSubmit((input) => {
     const onError = (error: unknown) => showApiError(error, setError, FIELDS);
@@ -159,9 +170,10 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
         onSuccess: ({ number }) => {
           onClose();
           toast(
-            isAdmin
-              ? `Tarefa #${number} criada.`
-              : `Tarefa #${number} enviada para aprovação.`,
+            waitsApproval
+              ? `Tarefa #${number} enviada para aprovação.`
+              : `Tarefa #${number} criada.`,
+            { action: { label: "Abrir", onClick: () => setOpenTask(number) } },
           );
         },
       },
@@ -170,9 +182,9 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
   const pending = create.isPending || update.isPending;
   const submitLabel = task
     ? "Salvar"
-    : isAdmin
-      ? "Criar tarefa"
-      : "Enviar para aprovação";
+    : waitsApproval
+      ? "Enviar para aprovação"
+      : "Criar tarefa";
 
   return (
     <ModalBody>
@@ -292,7 +304,16 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
                     {...control}
                     value={field.value}
                     options={TASK_TYPE_OPTIONS}
-                    onChange={field.onChange}
+                    onChange={(next) => {
+                      const { description } = getValues();
+                      setValue(
+                        "description",
+                        changeTemplate(description, field.value, next),
+                        { shouldDirty: true },
+                      );
+                      clearErrors("description");
+                      field.onChange(next);
+                    }}
                   />
                 )}
               </Field>
@@ -360,6 +381,7 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
                       {...control}
                       value={field.value ? String(field.value) : ""}
                       options={POINTS_OPTIONS}
+                      placeholder="Selecione a estimativa"
                       onChange={(next) =>
                         field.onChange(
                           POINTS.find((item) => String(item) === next),
@@ -378,6 +400,7 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
           name="description"
           render={({ field }) => (
             <DescriptionField
+              type={type}
               value={field.value}
               onChange={field.onChange}
               error={errors.description?.message}
@@ -386,7 +409,7 @@ export function TaskForm({ task, projectId = "", onClose }: TaskFormProps) {
           )}
         />
 
-        {!isAdmin && !task && (
+        {waitsApproval && !task && (
           <p className="text-ink-soft">
             O admin precisa aprovar antes de a tarefa começar.
           </p>

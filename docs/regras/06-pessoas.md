@@ -19,9 +19,8 @@ O cadastro e o convite para o time estão em [10-acesso.md](10-acesso.md). As re
 | Transferir tarefa | Qualquer tarefa | Só das próprias tarefas | Decidida |
 | Convidar pessoas para o time | Sim | Não | Decidida |
 | Cadastrar clientes | Sim | Não | Proposta |
-| Criar tarefa | Sim | Sim, com aprovação do admin | Decidida |
-| Aprovar ou recusar tarefa | Sim | Não | Decidida |
-| Editar tarefa | Qualquer tarefa | Só a que criou e ainda não foi aprovada | Proposta |
+| Criar tarefa | Sim | Sim | Decidida |
+| Editar tarefa | Qualquer tarefa | Só a que criou, até ela ser concluída ou cancelada | Decidida |
 | Cancelar e excluir tarefa | Sim | Não | Proposta |
 | Escolher o SP ao criar a tarefa | Sim | Sim | Decidida |
 | Mudar o SP depois de criada | Sim | Não | Decidida |

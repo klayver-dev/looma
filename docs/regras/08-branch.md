@@ -5,14 +5,14 @@ O dev abre a tarefa e já pega a branch pronta para trabalhar nela.
 ## Formato
 
 ```text
-camada-nome-da-tarefa-projeto-id
+camada-nome-da-tarefa-id
 ```
 
-| Tarefa | Projeto | Branch |
-| --- | --- | --- |
-| nº 42, `[APP] Criar tela de login com biometria` | App de entregas | `app-criar-tela-de-login-com-biometria-app-de-entregas-42` |
-| nº 57, `[WEB] Corrigir erro ao salvar endereço no cadastro` | Loja virtual | `web-corrigir-erro-ao-salvar-endereco-no-cadastro-loja-virtual-57` |
-| nº 63, `Trocar o texto do botão de envio` (sem camada) | Painel interno | `trocar-o-texto-do-botao-de-envio-painel-interno-63` |
+| Tarefa | Branch |
+| --- | --- |
+| nº 42, `[APP] Criar tela de login com biometria` | `app-criar-tela-de-login-com-biometria-42` |
+| nº 57, `[WEB] Corrigir erro ao salvar endereço no cadastro` | `web-corrigir-erro-ao-salvar-endereco-no-cadastro-57` |
+| nº 63, `Trocar o texto do botão de envio` (sem camada) | `trocar-o-texto-do-botao-de-envio-63` |
 
 ## Regras
 
@@ -20,19 +20,20 @@ camada-nome-da-tarefa-projeto-id
 | --- | --- | --- |
 | BRA-01 | O nome da branch é gerado a partir do nome da tarefa, em formato slug. | Decidida |
 | BRA-02 | O slug fica em minúsculas e sem acentos. Tudo que não for letra ou número vira hífen, sem hífens repetidos nem nas pontas. | Proposta |
-| BRA-12 | A branch segue a ordem: camada, nome da tarefa, projeto e ID. Sem camada, começa direto pelo nome. | Decidida |
+| BRA-12 | A branch segue a ordem: camada, nome da tarefa e ID. O nome do projeto não aparece. Sem camada, começa direto pelo nome. | Decidida |
 | BRA-13 | O comando é `git checkout -b`. | Decidida |
 | BRA-14 | Ao criar a tarefa, a branch já aparece embaixo do nome e muda enquanto a pessoa preenche. | Decidida |
 | BRA-15 | O ID só é garantido depois de criar. Se outra pessoa criar uma tarefa antes, o número do fim muda. | Proposta |
 | BRA-07 | O modal tem um botão que copia o comando que cria a branch. É o único comando para copiar. | Decidida |
 | BRA-08 | O nome é gravado na primeira cópia. Se a tarefa for renomeada ou transferida depois, a branch continua a mesma. | Proposta |
 | BRA-09 | Copiar a branch não muda o status da tarefa. | Proposta |
+| BRA-16 | O botão Iniciar já copia o comando da branch. | Decidida |
 | BRA-10 | O dev pega a branch só das próprias tarefas; o admin, de qualquer uma. | Decidida |
 
 Comando copiado:
 
 ```powershell
-git checkout -b app-criar-tela-de-login-com-biometria-app-de-entregas-42
+git checkout -b app-criar-tela-de-login-com-biometria-42
 ```
 
 Se o dev quiser usar worktree, faz por conta própria. O sistema não participa disso.

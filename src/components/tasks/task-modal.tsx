@@ -4,12 +4,11 @@ import { useState } from "react";
 
 import { LoadError } from "@/components/common/load-error";
 import { Markdown } from "@/components/common/markdown";
-import { CloseTaskButtons } from "@/components/tasks/close-task-buttons";
-import { EditTaskButton } from "@/components/tasks/edit-task-button";
 import { TaskActions } from "@/components/tasks/task-actions";
 import { TaskBranch } from "@/components/tasks/task-branch";
 import { TaskFacts } from "@/components/tasks/task-facts";
 import { TaskHistory } from "@/components/tasks/task-history";
+import { TaskMenu } from "@/components/tasks/task-menu";
 import { TaskPullRequests } from "@/components/tasks/task-pull-requests";
 import { TaskTitle } from "@/components/tasks/task-title";
 import { Modal, ModalBody } from "@/components/ui/modal";
@@ -17,6 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useOpenTask } from "@/hooks/tasks/use-open-task";
 import { useTask } from "@/hooks/tasks/use-tasks-queries";
 import type { Task } from "@/types/api";
+import { TASK_TYPE_LABELS } from "@/utils/task-labels";
 
 /** Modal da tarefa que está no endereço. Abre por cima de qualquer tela (TEL-13). */
 export function TaskModal() {
@@ -50,7 +50,8 @@ function OpenTask({ number, open, onClose }: OpenTaskProps) {
       open={open}
       onClose={onClose}
       size="lg"
-      title={task ? <TaskTitle task={task} /> : `Tarefa #${number}`}
+      title={task ? <TaskHeading task={task} /> : `Tarefa #${number}`}
+      actions={task && <TaskMenu task={task} />}
     >
       {task ? (
         <TaskDetails task={task} />
@@ -75,27 +76,50 @@ function OpenTask({ number, open, onClose }: OpenTaskProps) {
   );
 }
 
+/** O que não muda no dia a dia fica em uma linha só, embaixo do nome (TEL-87). */
+function TaskHeading({ task }: { task: Task }) {
+  const { number, project, version, type, creator } = task;
+  return (
+    <>
+      <TaskTitle task={task} />
+      <span className="mt-1 block text-[13px] font-normal text-ink-soft">
+        {[
+          `#${number}`,
+          `${project.name} v${version}`,
+          project.personal && "Pessoal",
+          TASK_TYPE_LABELS[type],
+          `Criada por ${creator.name}`,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </span>
+    </>
+  );
+}
+
 const heading = "mb-2 text-[13px] font-semibold";
 
 function TaskDetails({ task }: { task: Task }) {
   return (
-    <div className="grid border-t border-line md:grid-cols-[minmax(0,1fr)_290px]">
-      <div className="min-w-0 px-[22px] pt-[18px] pb-6">
-        <h3 className={heading}>Descrição</h3>
-        <Markdown text={task.description} className="mb-5" />
-        <TaskPullRequests task={task} />
-        <h3 className={heading}>Histórico</h3>
-        <TaskHistory number={task.number} />
-      </div>
-      <aside className="min-w-0 border-line bg-background px-5 pt-[18px] pb-6 max-md:order-first max-md:border-b md:border-l">
-        <TaskActions task={task} />
-        <TaskFacts task={task} />
-        <TaskBranch task={task} />
-        <div className="mt-4 flex flex-wrap gap-2">
-          <EditTaskButton task={task} />
-          <CloseTaskButtons task={task} />
+    <>
+      <TaskBranch task={task} />
+      <div className="grid border-t border-line md:grid-cols-[minmax(0,1fr)_325px]">
+        <div className="min-w-0 px-[22px] pt-[18px] pb-6">
+          <h3 className={heading}>Descrição</h3>
+          {task.description ? (
+            <Markdown text={task.description} className="mb-5" />
+          ) : (
+            <p className="mb-5 text-ink-soft">Sem descrição.</p>
+          )}
+          <TaskPullRequests task={task} />
+          <h3 className={heading}>Histórico</h3>
+          <TaskHistory number={task.number} />
         </div>
-      </aside>
-    </div>
+        <aside className="min-w-0 border-line bg-background px-5 pt-[18px] pb-6 max-md:order-first max-md:border-b md:border-l">
+          <TaskActions task={task} />
+          <TaskFacts task={task} />
+        </aside>
+      </div>
+    </>
   );
 }

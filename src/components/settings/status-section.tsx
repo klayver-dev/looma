@@ -22,7 +22,6 @@ import { baseStatus, statusText } from "@/utils/status-labels";
 /** Nomes e cores dos status, que o admin muda sem mexer no código (FLX-13). */
 export function StatusSection() {
   const { data: statuses, error, refetch } = useStatuses();
-  const [creating, setCreating] = useState(false);
 
   if (!statuses)
     return error ? (
@@ -34,19 +33,26 @@ export function StatusSection() {
     );
 
   return (
+    <ul>
+      {statuses.map((status) => (
+        <StatusItem key={status.id} status={status} statuses={statuses} />
+      ))}
+    </ul>
+  );
+}
+
+/** Fica no topo da tela, ao lado do título. */
+export function CreateStatusButton() {
+  const { data: statuses } = useStatuses();
+  const [creating, setCreating] = useState(false);
+
+  return (
     <>
-      <ul>
-        {statuses.map((status) => (
-          <StatusItem key={status.id} status={status} statuses={statuses} />
-        ))}
-      </ul>
-      <div className="flex justify-end pt-[18px]">
-        <Button onClick={() => setCreating(true)}>
-          <PlusIcon />
-          Criar status
-        </Button>
-      </div>
-      {creating && (
+      <Button disabled={!statuses} onClick={() => setCreating(true)}>
+        <PlusIcon />
+        Criar status
+      </Button>
+      {creating && statuses && (
         <CreateStatusModal
           statuses={statuses}
           onClose={() => setCreating(false)}
@@ -123,8 +129,8 @@ function StatusItem({ status, statuses }: StatusItemProps) {
             .then(() => toast(`Status ${status.name} apagado.`))
         }
       >
-        As tarefas neste status voltam para{" "}
-        {baseStatus(statuses, status)?.name}, que é como ele contava.
+        As tarefas neste status voltam para {baseStatus(statuses, status)?.name}
+        , que é como ele contava.
       </ConfirmModal>
     </li>
   );

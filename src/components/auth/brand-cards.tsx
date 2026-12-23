@@ -38,7 +38,7 @@ export function BrandCards() {
       <div className={cn(CARD, "top-[70px] left-[2%] w-56 -rotate-9")}>
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 rounded-md bg-[rgb(110_168_254/0.14)] px-2 py-px text-xs text-[#a9c9ff] before:size-1.5 before:rounded-full before:bg-[#6ea8fe]">
-            Iniciada
+            Iniciado
           </span>
           <span className="text-xs text-[#b3aaa4]">#42</span>
         </div>

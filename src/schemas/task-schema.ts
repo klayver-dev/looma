@@ -22,25 +22,14 @@ export const taskNameSchema = z
   .regex(/^\p{Lu}/u, "O nome precisa começar com letra maiúscula.")
   .regex(/[^.]$/, "Tire o ponto final do nome.");
 
-/** TAR-08 e TAR-10 */
-export const descriptionSchema = z
-  .string()
-  .trim()
-  .max(20_000, "A descrição passa de 20 mil caracteres.")
-  .superRefine((text, context) => {
-    const missing = missingLabels(text);
-    if (missing.length)
-      context.addIssue({
-        code: "custom",
-        message: `Preencha na descrição: ${missing.join(", ")}.`,
-      });
-  });
-
 export const taskSchema = z.object({
   name: taskNameSchema,
   layer: z.string().nullish(),
   type: z.enum(TASK_TYPES),
-  description: descriptionSchema,
+  description: z
+    .string()
+    .trim()
+    .max(20_000, "A descrição passa de 20 mil caracteres."),
   projectId: z.string().min(1, "Escolha o projeto."),
   version: z.number().int().min(1).optional(),
   points: z.literal(POINTS).nullish(),
@@ -50,16 +39,26 @@ export const taskSchema = z.object({
 
 /**
  * O formulário sabe qual projeto é pessoal, e só o de cliente exige SP (PTS-01).
+ * Cada tipo tem o seu modelo de descrição (TAR-08 e TAR-10).
  */
 export const taskFormSchema = (needsPoints: (projectId: string) => boolean) =>
-  taskSchema.superRefine(({ projectId, points }, context) => {
-    if (projectId && !points && needsPoints(projectId))
-      context.addIssue({
-        code: "custom",
-        path: ["points"],
-        message: "Escolha o SP.",
-      });
-  });
+  taskSchema.superRefine(
+    ({ projectId, points, type, description }, context) => {
+      const missing = missingLabels(type, description);
+      if (missing.length)
+        context.addIssue({
+          code: "custom",
+          path: ["description"],
+          message: `Preencha na descrição: ${missing.join(", ")}.`,
+        });
+      if (projectId && !points && needsPoints(projectId))
+        context.addIssue({
+          code: "custom",
+          path: ["points"],
+          message: "Escolha o SP.",
+        });
+    },
+  );
 
 /** PRL-03 */
 export const pullRequestUrlSchema = z

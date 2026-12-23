@@ -2,6 +2,7 @@
 
 import { ImagePlusIcon } from "lucide-react";
 import {
+  useEffect,
   useRef,
   useState,
   type ClipboardEvent,
@@ -16,9 +17,12 @@ import { cn } from "@/lib/utils";
 import { errorMessage } from "@/services/api/api-error";
 import { IMAGE_ACCEPT, imageProblem } from "@/utils/image-file";
 import { storedFileId } from "@/utils/stored-file";
-import { DESCRIPTION_TEMPLATE, restoreLabels } from "@/utils/task-description";
+import type { TaskType } from "@/types/api";
+import { descriptionTemplate, restoreLabels } from "@/utils/task-description";
 
 interface DescriptionFieldProps {
+  /** Define os rótulos que o campo tem. */
+  type: TaskType;
   value: string;
   onChange: (value: string) => void;
   error?: string;
@@ -29,8 +33,9 @@ interface DescriptionFieldProps {
 const MAX_MEGABYTES = 10;
 const IMAGES = /!\[[^\]]*\]\(([^\s)]+)\)/g;
 
-/** Descrição com os três rótulos fixos e imagens (TAR-07 a TAR-24). */
+/** Descrição com os rótulos do tipo e imagens (TAR-07 a TAR-26). */
 export function DescriptionField({
+  type,
   value,
   onChange,
   error,
@@ -44,6 +49,13 @@ export function DescriptionField({
   const [uploading, setUploading] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
+
+  // O formulário também muda o texto, quando o tipo é trocado.
+  useEffect(() => {
+    latest.current = value;
+  }, [value]);
+
+  const free = type === "adjustment";
 
   const change = (next: string) => {
     latest.current = next;
@@ -107,8 +119,12 @@ export function DescriptionField({
       onDragLeave={() => setDragging(false)}
     >
       <Field
-        label="Descrição"
-        hint="Preencha depois de cada rótulo."
+        label={free ? "Descrição (opcional)" : "Descrição"}
+        hint={
+          free
+            ? "Escreva do seu jeito, se o nome não explicar tudo."
+            : "Preencha depois de cada rótulo."
+        }
         error={error}
       >
         {(control) => (
@@ -117,19 +133,21 @@ export function DescriptionField({
             ref={textarea}
             value={value}
             className="min-h-40"
+            placeholder={free ? "Escreva algo" : undefined}
             onChange={(event) => {
               const next = event.target.value;
-              if (next.trim()) return change(next);
+              if (free || next.trim()) return change(next);
               // TAR-23: o campo nunca fica vazio.
-              change(DESCRIPTION_TEMPLATE);
-              const end = DESCRIPTION_TEMPLATE.indexOf("\n");
+              const template = descriptionTemplate(type);
+              change(template);
+              const end = template.indexOf("\n");
               requestAnimationFrame(() =>
                 textarea.current?.setSelectionRange(end, end),
               );
             }}
             onBlur={() => {
               // TAR-24: rótulo apagado volta ao lugar dele.
-              const next = restoreLabels(value);
+              const next = restoreLabels(type, value);
               if (next !== value) change(next);
             }}
           />
@@ -158,7 +176,7 @@ export function DescriptionField({
         <ImagePlusIcon aria-hidden className="size-4 shrink-0" />
         {uploading
           ? "Enviando a imagem..."
-          : "Cole, arraste ou escolha imagens aqui"}
+          : "Imagens (opcional): cole, arraste ou escolha uma ou mais"}
       </button>
       {problem && (
         <p role="alert" className="mt-1.5 text-xs text-red">

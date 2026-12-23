@@ -27,7 +27,7 @@ const POINTS_SIZES: Record<Points, string> = {
 };
 
 export const POINTS_OPTIONS = Object.entries(POINTS_SIZES).map(
-  ([value, size]) => ({ value, label: `${value}: ${size}` }),
+  ([value, size]) => ({ value, label: `${value} — ${size}` }),
 );
 
 const toOptions = <T extends string>(labels: Record<T, string>) =>

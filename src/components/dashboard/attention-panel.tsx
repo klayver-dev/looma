@@ -14,7 +14,7 @@ const REASONS: Record<
   { label: string; color: ChipColor; detail: string }
 > = {
   rejected: {
-    label: "Recusada",
+    label: "Recusado",
     color: "red",
     detail: "Corrija e reenvie para aprovação",
   },

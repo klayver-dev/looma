@@ -18,7 +18,7 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 8 | A lista de camadas é a mesma para todos os projetos? | Sim, uma lista só, e o admin pode acrescentar outras | TAR-05 |
 | 28 | O projeto guarda o link do repositório e a branch de origem (ex.: main)? | Não incluir agora | Campos do projeto, BRA-07 |
 | 29 | Precisa saber se a tarefa concluída já foi publicada? | Não incluir agora | Fluxo |
-| 55 | Quais integrações entram primeiro, no futuro? | GitHub, WhatsApp e Slack | CFG-10 |
+| 55 | Quais integrações entram primeiro, no futuro? | GitHub e Slack | CFG-10 |
 | 56 | Quem vê a seção Integrações? | Só o admin | CFG-11 |
 
 ## Decididas
@@ -30,7 +30,7 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 4 | Sem sprint na primeira versão. | 16/12/2026 |
 | 10 | Projeto pessoal só aparece para o dono. | 16/12/2026 |
 | 19 | Existem dois níveis: admin e dev. O dev não cria projeto. Ele vê as tarefas, pega a branch e transfere as próprias. | 16/12/2026 |
-| 16 | O dev pode criar tarefa, mas ela precisa da aprovação do admin. | 16/12/2026 |
+| 16 | O dev pode criar tarefa, mas ela precisa da aprovação do admin. Trocada pela 89. | 16/12/2026 |
 | 20 | A transferência é direta, sem a outra pessoa precisar aceitar. | 16/12/2026 |
 | 12 | Quem cria a tarefa escolhe o SP. Depois, só o admin muda. | 16/12/2026 |
 | 22 | O dev marca o início, o sistema conta o tempo até finalizar e mostra quanto ele gastou. | 16/12/2026 |
@@ -65,7 +65,7 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 45 | Só eu começo como admin, e posso promover outras pessoas. | 16/12/2026 |
 | 46 | Quem sai do time não vê nada, e se voltar recupera o próprio histórico. | 16/12/2026 |
 | 47 | A confirmação da conta, por e-mail ou WhatsApp, fica para depois. | 16/12/2026 |
-| 5 | Toda tarefa segue o padrão Contexto, O que fazer e Como validar, e a descrição é obrigatória. | 16/12/2026 |
+| 5 | Toda tarefa segue o padrão Contexto, O que fazer e Como validar, e a descrição é obrigatória. Trocada pela 86. | 16/12/2026 |
 | 48 | O sistema se chama Looma. | 16/12/2026 |
 | 49 | O admin pode convidar ou apagar quem se cadastrou e está sem time. | 16/12/2026 |
 | 50 | O tema fica no menu Configurações. | 16/12/2026 |
@@ -87,7 +87,7 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 68 | O foguinho pede 1 tarefa por dia, e a meta pode ser mudada em Configurações. | 16/12/2026 |
 | 69 | Feriado e férias não apagam o foguinho. | 16/12/2026 |
 | 70 | A tela Tarefas abre com as tarefas de todos, e o filtro de pessoa vira um botão. | 16/12/2026 |
-| 71 | A branch segue o formato camada, nome, projeto e ID. | 16/12/2026 |
+| 71 | A branch segue o formato camada, nome, projeto e ID. Trocada pela 87. | 16/12/2026 |
 | 72 | O sistema tem um Dashboard, em primeiro no menu. | 16/12/2026 |
 | 73 | O dev também tem um Dashboard, só com os dados dele. | 16/12/2026 |
 | 74 | Ao tirar alguém do time, abre em seguida um modal para o admin escolher para qual dev vão as tarefas pendentes. | 16/12/2026 |
@@ -99,3 +99,11 @@ Nenhum destes trava o início. Enquanto não forem revistos, vale a proposta.
 | 80 | O sistema é um PWA: dá para instalar no celular, e sem conexão aparece uma tela de aviso. | 16/12/2026 |
 | 81 | O Figma está validado e manda nas telas. As regras propostas podem ser seguidas. | 16/12/2026 |
 | 82 | Dá para instalar o Looma também em Configurações, para quem não quis na hora do convite. | 17/12/2026 |
+| 83 | O Looma se conecta ao Claude, para criar tarefas pela conversa (`INT-01`). | 23/12/2026 |
+| 84 | Por enquanto, o acesso é só com e-mail e senha. O login com o Google, a recuperação da senha e a confirmação por e-mail ou WhatsApp ficam para depois. | 23/12/2026 |
+| 85 | O WhatsApp sai da lista de integrações. Ficam Claude, GitHub e Slack. | 23/12/2026 |
+| 86 | Feature e Melhoria usam Contexto, O que fazer e Como validar. Bug usa Onde, O que acontece, O que deveria acontecer e Como reproduzir. Ajuste é livre e opcional. | 23/12/2026 |
+| 87 | A branch não leva o nome do projeto: fica camada, nome e ID. | 23/12/2026 |
+| 88 | Os status seguem os nomes e as cores do monday, com Parado, Aguardando e Aguardando deploy. | 23/12/2026 |
+| 89 | O fluxo precisa ser simples e rápido para qualquer dev: a tarefa criada por dev não espera aprovação, e Iniciar já copia a branch. | 23/12/2026 |
+| 90 | A simplificação das telas (Tarefas no lugar do Dashboard e da aba PRs, e Ranking com Tempo em Resultados) foi testada e desfeita. As telas ficam como estavam. | 23/12/2026 |

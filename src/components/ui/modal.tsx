@@ -24,6 +24,8 @@ interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: ReactNode;
+  /** Fica ao lado do X. */
+  actions?: ReactNode;
   size?: keyof typeof SIZES;
   children: ReactNode;
 }
@@ -33,6 +35,7 @@ export function Modal({
   open,
   onClose,
   title,
+  actions,
   size = "sm",
   children,
 }: ModalProps) {
@@ -50,13 +53,16 @@ export function Modal({
             <DialogTitle className="pt-1 text-lg leading-[1.35] font-semibold wrap-anywhere">
               {title}
             </DialogTitle>
-            <DialogPrimitive.Close
-              render={
-                <Button variant="ghost" size="icon-sm" aria-label="Fechar" />
-              }
-            >
-              <XIcon />
-            </DialogPrimitive.Close>
+            <div className="flex shrink-0 items-center gap-1">
+              {actions}
+              <DialogPrimitive.Close
+                render={
+                  <Button variant="ghost" size="icon-sm" aria-label="Fechar" />
+                }
+              >
+                <XIcon />
+              </DialogPrimitive.Close>
+            </div>
           </header>
           {children}
         </DialogPrimitive.Popup>

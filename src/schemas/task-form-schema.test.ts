@@ -21,6 +21,19 @@ describe("taskFormSchema", () => {
     );
   });
 
+  it("cobra o modelo do tipo e deixa o ajuste sem descrição", () => {
+    const { error } = schema.safeParse({ ...VALID, points: 3, type: "bug" });
+    expect(error?.issues[0]).toMatchObject({
+      path: ["description"],
+      message:
+        "Preencha na descrição: Onde, O que acontece, O que deveria acontecer, Como reproduzir.",
+    });
+    const adjustment = { ...VALID, points: 3, type: "adjustment" };
+    expect(schema.safeParse({ ...adjustment, description: "" }).success).toBe(
+      true,
+    );
+  });
+
   it("mostra os outros erros junto com o do SP", () => {
     const { error } = schema.safeParse({ ...VALID, name: "curto." });
     expect(error?.issues.map(({ path }) => path[0])).toContain("name");

@@ -15,8 +15,6 @@ Os pontos servem para os devs compararem a produção entre si e verem quem est�
 | 8 | 5 dias |
 | 13 | Duas semanas |
 
-A lista do print é cortada no 13; falta confirmar se existe valor acima.
-
 ## Regras de contagem
 
 | Código | Regra | Origem |
@@ -55,7 +53,7 @@ A lista do print é cortada no 13; falta confirmar se existe valor acima.
 | RNK-09 | No empate, quem chegou primeiro àquela pontuação aparece na frente e fica com o lugar no pódio. | Proposta |
 | RNK-05 | Ao lado dos pontos aparece a quantidade de tarefas concluídas. | Proposta |
 
-**Por que `PTS-10` existe:** como há competição, inflar o SP seria a forma mais fácil de subir no ranking. Por isso o dev escolhe o SP só na criação, e o admin vê o valor antes de aprovar.
+**Por que `PTS-10` existe:** como há competição, inflar o SP seria a forma mais fácil de subir no ranking. Por isso o dev escolhe o SP só na criação, e depois só o admin corrige.
 
 ## Totais
 
