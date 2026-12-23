@@ -239,11 +239,14 @@ O Zustand foi removido em 16/12/2026: o estado global usa Context API.
 
 ### Backend
 
-Decidido em 16/12/2026: o backend é uma **API separada**, fora deste projeto. Ela ainda não existe e vai ser construída.
+Decidido em 16/12/2026: o backend é uma **API separada**, fora deste projeto. Fica na pasta `back`, ao lado desta: NestJS, Prisma e PostgreSQL.
 
 - Este projeto não acessa banco de dados e não guarda regra de negócio de servidor.
 - Toda comunicação passa por `src/services/`, com o API Client apontando para o endereço da API.
 - Os mocks foram removidos em 17/12/2026, a pedido, antes da integração. Sem a API no ar, as telas mostram erro ao carregar.
+- O site repassa `/v1` para a API (`rewrites` no `next.config.ts`), no endereço de `API_INTERNAL_URL`. Assim, os dois ficam no mesmo endereço para o navegador, e o cookie do login funciona sem CORS.
+- O acesso às telas tem duas barreiras: `src/proxy.ts` confere a sessão na API antes de abrir a página, e o `AppShell` confere com ela aberta. Nenhuma substitui a API, que confere cada pedido.
+- O que tem tela e ainda não tem API fica desligado em `src/lib/features.ts`.
 - O contrato está em [docs/api](docs/api/README.md), aprovado em 16/12/2026. Services e tipos seguem o `openapi.json`. Mudança começa por ele.
 - O login fica em cookie protegido, criado pela API. O código da página não lê nem guarda token.
 - Não criar rota de API nem Server Action no Next.js para fazer o papel do backend. Se surgir um motivo técnico, como guardar a sessão em cookie seguro, pergunte antes.
@@ -282,4 +285,3 @@ Nenhuma destas deve ser decidida sem perguntar.
 
 | Nº | Dúvida | Alternativas | Recomendação |
 | --- | --- | --- | --- |
-| 5 | Com qual tecnologia a API será feita, e em qual repositório? | a definir | decidir depois do contrato, que não depende disso |

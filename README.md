@@ -13,9 +13,11 @@ npm run dev
 
 Abra http://localhost:3000.
 
+Para subir site, API e banco juntos no Docker, rode `npm run up` na pasta `back`.
+
 ### API
 
-O Looma precisa da API para funcionar: sem ela, não dá para entrar. Copie o `.env.example` para `.env.local` e preencha `NEXT_PUBLIC_API_URL` com o endereço, já com a versão. Vazio, a API é procurada em `/v1`, no mesmo endereço do site. O contrato está em [docs/api](docs/api/README.md).
+O Looma precisa da API para funcionar: sem ela, não dá para entrar. Ela fica na pasta `back`, ao lado desta, e o README de lá mostra como subir. O site repassa `/v1` para `http://localhost:4000`; para usar outro endereço, copie o `.env.example` para `.env.local` e mude `API_INTERNAL_URL`. O contrato está em [docs/api](docs/api/README.md).
 
 ## Comandos
 

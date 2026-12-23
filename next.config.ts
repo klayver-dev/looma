@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
+import { API_INTERNAL_URL } from "./src/lib/env";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Só a imagem do Docker usa: leva apenas os arquivos que o site precisa.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
@@ -10,6 +13,13 @@ const nextConfig: NextConfig = {
     instantInsights: { validationLevel: "manual-warning" },
   },
   reactCompiler: true,
+  // Site e API no mesmo endereço: o cookie do login fica protegido e não precisa
+  // de CORS.
+  async rewrites() {
+    return [
+      { source: "/v1/:path*", destination: `${API_INTERNAL_URL}/v1/:path*` },
+    ];
+  },
   async headers() {
     return [
       {
