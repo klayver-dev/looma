@@ -18,5 +18,7 @@ export default defineConfig({
     command: `npm run build && npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     timeout: 180_000,
+    // Os testes respondem pela API no navegador. Nesta porta não tem nada.
+    env: { API_INTERNAL_URL: "http://localhost:3199" },
   },
 });

@@ -21,8 +21,12 @@ const ANSWERS: Record<string, unknown> = {
 };
 
 /** Responde só o que a estrutura das telas pede, para os testes sem a API. */
-export function stubApi(context: BrowserContext) {
-  return context.route("**/v1/**", (route) => {
+export async function stubApi(context: BrowserContext) {
+  // Sem o cookie, o servidor do site leva para a entrada antes de abrir a tela.
+  await context.addCookies([
+    { name: "looma_session", value: "teste", domain: "localhost", path: "/" },
+  ]);
+  await context.route("**/v1/**", (route) => {
     const path = new URL(route.request().url()).pathname.split("/v1")[1];
     return path in ANSWERS
       ? route.fulfill({ json: ANSWERS[path] })

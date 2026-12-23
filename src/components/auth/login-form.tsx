@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import type { z } from "zod";
 
 import { AuthSwitch } from "@/components/auth/auth-switch";
-import { GoogleButton, OrDivider } from "@/components/auth/google-button";
+import { GoogleOption } from "@/components/auth/google-button";
 import { Button } from "@/components/ui/button";
 import { authControlStyles } from "@/components/ui/control-styles";
 import { Field } from "@/components/ui/field";
@@ -17,6 +17,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { useLeaveAuth } from "@/hooks/session/use-leave-auth";
 import { useLogin } from "@/hooks/session/use-session-mutations";
 import { showApiError } from "@/lib/form-errors";
+import { FEATURES } from "@/lib/features";
 import { ROUTES } from "@/lib/routes";
 import { loginSchema } from "@/schemas/account-schema";
 
@@ -42,13 +43,14 @@ export function LoginForm() {
 
   return (
     <>
-      <GoogleButton>Entrar com Google</GoogleButton>
+      <GoogleOption>Entrar com Google</GoogleOption>
       {googleFailed && !isSubmitted && (
-        <div className="mt-3">
-          <FormError>Não deu para entrar com o Google. Tente de novo.</FormError>
+        <div className="mb-4">
+          <FormError>
+            Não deu para entrar com o Google. Tente de novo.
+          </FormError>
         </div>
       )}
-      <OrDivider />
       <form noValidate onSubmit={submit} className="flex flex-col gap-4">
         <Field label="E-mail" error={errors.email?.message}>
           {(control) => (
@@ -73,12 +75,14 @@ export function LoginForm() {
             />
           )}
         </Field>
-        <Link
-          href={ROUTES.recovery}
-          className="-mt-1.5 ml-auto rounded-sm text-[13px] text-ink-soft underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-brand-light"
-        >
-          Esqueci minha senha
-        </Link>
+        {FEATURES.passwordRecovery && (
+          <Link
+            href={ROUTES.recovery}
+            className="-mt-1.5 ml-auto rounded-sm text-[13px] text-ink-soft underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-brand-light"
+          >
+            Esqueci minha senha
+          </Link>
+        )}
         <FormError>{errors.root?.message}</FormError>
         <Button
           type="submit"

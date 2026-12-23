@@ -2,9 +2,10 @@
 
 import { Button } from "@/components/ui/button";
 import { API_URL } from "@/lib/env";
+import { FEATURES } from "@/lib/features";
 
 /** Sai do Looma para o login do Google. Quem cuida de tudo é a API (ACE-14). */
-export function GoogleButton({ children }: { children: string }) {
+function GoogleButton({ children }: { children: string }) {
   const start = () => {
     // A API fica em outro endereço, então a saída é do navegador, não do roteador.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
@@ -36,8 +37,19 @@ export function GoogleButton({ children }: { children: string }) {
   );
 }
 
+/** O login com o Google em cima do formulário, quando estiver ligado. */
+export function GoogleOption({ children }: { children: string }) {
+  if (!FEATURES.googleLogin) return null;
+  return (
+    <>
+      <GoogleButton>{children}</GoogleButton>
+      <OrDivider />
+    </>
+  );
+}
+
 /** Linha com "ou" entre o Google e o formulário. */
-export function OrDivider() {
+function OrDivider() {
   return (
     <div className="my-5 flex items-center gap-2.5 text-[13px] text-ink-soft before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
       ou

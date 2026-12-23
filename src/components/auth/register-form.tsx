@@ -5,7 +5,7 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import type { z } from "zod";
 
 import { AuthSwitch } from "@/components/auth/auth-switch";
-import { GoogleButton, OrDivider } from "@/components/auth/google-button";
+import { GoogleOption } from "@/components/auth/google-button";
 import { PasswordRules } from "@/components/auth/password-rules";
 import { Button } from "@/components/ui/button";
 import { authControlStyles } from "@/components/ui/control-styles";
@@ -62,8 +62,7 @@ export function RegisterForm() {
 
   return (
     <>
-      <GoogleButton>Cadastrar com Google</GoogleButton>
-      <OrDivider />
+      <GoogleOption>Cadastrar com Google</GoogleOption>
       <form noValidate onSubmit={submit} className="flex flex-col gap-4">
         <Field label="Nome" error={errors.name?.message}>
           {(control) => (

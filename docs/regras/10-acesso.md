@@ -37,9 +37,10 @@ Cadastra → entra sem time → admin convida pelo e-mail → aceita → vê as 
 | ACE-14 | Dá para entrar com a conta Google ou com e-mail e senha. O mesmo e-mail é sempre a mesma conta. | Decidida |
 | ACE-27 | No primeiro login com o Google em uma conta criada com senha, a senha antiga é apagada e as sessões abertas são encerradas. Assim, quem cadastrou o e-mail de outra pessoa perde o acesso. | Decidida |
 | ACE-28 | O código de recuperação é bloqueado depois de 5 erros. | Decidida |
+| ACE-29 | Quem está logado não abre as telas de login e cadastro. Quem não está logado não abre a área interna. | Decidida |
 
 ## Fica para depois
 
-Confirmação da conta, com a pessoa escolhendo receber o código por e-mail ou WhatsApp.
+Login com o Google, recuperação da senha e confirmação da conta, com a pessoa escolhendo receber o código por e-mail ou WhatsApp. As telas do Google e da recuperação já existem e ficam escondidas até a API ter essa parte (`src/lib/features.ts`).
 
 Até lá, o sistema não garante que o e-mail digitado no cadastro é mesmo da pessoa. Por isso, antes de convidar, o admin confere com ela se o cadastro é dela.
