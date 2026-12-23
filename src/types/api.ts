@@ -39,7 +39,7 @@ export type Priority = "high" | "medium" | "low";
 /** Escala de SP (PTS-01). */
 export type Points = 1 | 2 | 3 | 5 | 8 | 13;
 
-/** Função fixa do status (FLX-15): Aguardando aprovação, Recusada, A fazer, Iniciada, Concluída e Cancelada. Regras usam a função, nunca o nome. */
+/** Função fixa do status (FLX-15): Aguardando aprovação, Recusado, A fazer, Iniciado, Concluído e Cancelado. Regras usam a função, nunca o nome. */
 export type StatusFunction =
   | "pending_approval"
   | "rejected"
@@ -70,7 +70,7 @@ export type Whatsapp = string;
 /** Sem prefixo, começa com maiúscula e não termina com ponto (TAR-01 a TAR-06). */
 export type TaskName = string;
 
-/** Markdown com os três rótulos preenchidos: `Contexto:`, `O que fazer:` e `Como validar:` (TAR-08, TAR-10). Sem HTML. Imagens usam o endereço devolvido por `POST /files/images`. */
+/** Markdown com os rótulos do tipo preenchidos (TAR-08, TAR-10). Em Ajuste, o texto é livre e pode ficar vazio (TAR-25). Sem HTML. Imagens usam o endereço devolvido por `POST /files/images`. */
 export type Description = string;
 
 /** Pode ser vazio (PRL-02) e ter mais de um (PRL-10). */
@@ -886,3 +886,29 @@ export type ErrorCode =
   | "INVALID_CODE"
   | "RATE_LIMITED"
   | "INTERNAL_ERROR";
+
+/** Chave pessoal para o Claude usar o Looma. O valor dela nunca volta. */
+export type AccessKey = {
+  id: string;
+  /** Como a pessoa chamou a chave. */
+  name: string;
+  createdAt: string;
+  /** `null` quando nunca foi usada. */
+  lastUsedAt: string | null;
+};
+
+export type AccessKeyInput = {
+  name: string;
+};
+
+/** Resposta da criação, a única que mostra a chave. */
+export type NewAccessKey = {
+  id: string;
+  /** Como a pessoa chamou a chave. */
+  name: string;
+  createdAt: string;
+  /** `null` quando nunca foi usada. */
+  lastUsedAt: string | null;
+  /** Mostrar uma vez e não guardar. */
+  token: string;
+};

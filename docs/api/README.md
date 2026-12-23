@@ -234,7 +234,7 @@ São 90. Em todos, quem está sem time só alcança a própria conta, os convite
 | `GET /tasks/next-number` | Próximo ID provável | Quem está no time |
 | `GET /tasks/export` | Exportar tarefas | Admin |
 | `GET /tasks/{number}` | Ver tarefa | Quem está no time |
-| `PATCH /tasks/{number}` | Editar tarefa | Quem está no time; dev só a que criou e ainda não foi aprovada |
+| `PATCH /tasks/{number}` | Editar tarefa | Quem está no time; dev só a que criou, até ela ser concluída ou cancelada |
 | `DELETE /tasks/{number}` | Excluir tarefa | Admin |
 | `POST /tasks/{number}/approve` | Aprovar | Admin |
 | `POST /tasks/{number}/reject` | Recusar com motivo | Admin |
@@ -296,6 +296,6 @@ São 90. Em todos, quem está sem time só alcança a própria conta, os convite
 
 ## Fora do contrato
 
-- **Integrações:** nada conecta na primeira versão (`CFG-10`), então a tela não precisa da API.
+- **Integrações:** só o Claude conecta (`INT-01`), com as chaves de `/me/access-keys`. A conversa dele com o Looma usa `/mcp`, que segue o protocolo MCP e fica fora deste contrato. As demais (`CFG-10`) ainda não usam a API.
 - **Confirmação da conta por código:** ficou para depois, em [10-acesso.md](../regras/10-acesso.md).
 - **Primeiro admin:** é definido na instalação (`ACE-11`), sem endpoint.

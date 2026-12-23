@@ -50,7 +50,8 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     href: ROUTES.settingsStreak,
     label: "Foguinho",
     icon: FlameIcon,
-    keywords: "meta sequência ranking dia semana tarefas feriados férias folgas",
+    keywords:
+      "meta sequência ranking dia semana tarefas feriados férias folgas",
     adminOnly: true,
   },
   {
@@ -64,7 +65,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     href: ROUTES.settingsIntegrations,
     label: "Integrações",
     icon: PlugIcon,
-    keywords: "github whatsapp slack conectar",
+    keywords: "claude github slack conectar chat chave",
     adminOnly: true,
   },
 ];

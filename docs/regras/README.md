@@ -18,6 +18,7 @@ Ferramenta para gerenciar as tarefas dos meus projetos pessoais e dos meus clien
 | [08-branch.md](08-branch.md) | Nome da branch e link da PR |
 | [09-tempo.md](09-tempo.md) | Iniciar, finalizar e o tempo gasto |
 | [10-acesso.md](10-acesso.md) | Cadastro, time e convite |
+| [11-integracoes.md](11-integracoes.md) | O Claude dentro do Looma |
 
 ## Como ler as regras
 

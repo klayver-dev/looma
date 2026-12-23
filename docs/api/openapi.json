@@ -3305,10 +3305,9 @@
             "name": "active",
             "in": "query",
             "required": false,
-            "description": "`false` traz quem saiu.",
+            "description": "`true` traz quem está no time e `false`, quem saiu. Sem valor, vêm todos.",
             "schema": {
-              "type": "boolean",
-              "default": true
+              "type": "boolean"
             }
           }
         ],
@@ -13285,7 +13284,8 @@
         "description": "**Quem pode:** Quem está no time; quem criou a tarefa, ou o admin se essa pessoa saiu do time.\n\n**Regras:** APR-07, PES-21.",
         "x-access": "member",
         "x-rules": [
-          "APR-07", "PES-21"
+          "APR-07",
+          "PES-21"
         ],
         "parameters": [
           {
@@ -21586,6 +21586,594 @@
           }
         }
       }
+    },
+    "/me/access-keys": {
+      "get": {
+        "tags": [
+          "Conta e acesso"
+        ],
+        "operationId": "listAccessKeys",
+        "summary": "Listar as minhas chaves",
+        "description": "Chaves da integração com o Claude.\n\n**Quem pode:** Qualquer pessoa do time, só nas próprias chaves.\n\n**Regras:** INT-01, INT-02.",
+        "x-access": "member",
+        "x-rules": [
+          "INT-01",
+          "INT-02"
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccessKey"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHENTICATED`: sem sessão ou sessão vencida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "UNAUTHENTICATED"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`NO_TEAM`: pessoa sem time (ACE-03).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "NO_TEAM"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`RATE_LIMITED`: muitas tentativas; ver `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até poder tentar de novo.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "RATE_LIMITED"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR`: falha interna, sem detalhes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "INTERNAL_ERROR"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Conta e acesso"
+        ],
+        "operationId": "createAccessKey",
+        "summary": "Criar chave",
+        "description": "Até 10 por pessoa. O valor aparece só nesta resposta.\n\n**Quem pode:** Qualquer pessoa do time, só nas próprias chaves.\n\n**Regras:** INT-01, INT-02.",
+        "x-access": "member",
+        "x-rules": [
+          "INT-01",
+          "INT-02"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessKeyInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Criado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewAccessKey"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`MALFORMED_REQUEST`: JSON ou parâmetro fora do formato.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "MALFORMED_REQUEST"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHENTICATED`: sem sessão ou sessão vencida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "UNAUTHENTICATED"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`NO_TEAM`: pessoa sem time (ACE-03); `FORBIDDEN`: a pessoa vê o recurso, mas não pode fazer a ação; `INVALID_ORIGIN`: requisição de escrita vinda de outra origem.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "NO_TEAM",
+                                "FORBIDDEN",
+                                "INVALID_ORIGIN"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_ERROR`: campos inválidos, listados em `fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "VALIDATION_ERROR"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`RATE_LIMITED`: muitas tentativas; ver `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até poder tentar de novo.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "RATE_LIMITED"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR`: falha interna, sem detalhes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "INTERNAL_ERROR"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/access-keys/{accessKeyId}": {
+      "delete": {
+        "tags": [
+          "Conta e acesso"
+        ],
+        "operationId": "removeAccessKey",
+        "summary": "Apagar chave",
+        "description": "O Claude perde o acesso na hora.\n\n**Quem pode:** Qualquer pessoa do time, só nas próprias chaves.\n\n**Regras:** INT-01, INT-02.",
+        "x-access": "member",
+        "x-rules": [
+          "INT-01",
+          "INT-02"
+        ],
+        "parameters": [
+          {
+            "name": "accessKeyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Feito, sem corpo."
+          },
+          "400": {
+            "description": "`INVALID_QUERY`: filtro, ordenação ou página não aceitos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "INVALID_QUERY"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHENTICATED`: sem sessão ou sessão vencida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "UNAUTHENTICATED"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`NO_TEAM`: pessoa sem time (ACE-03); `FORBIDDEN`: a pessoa vê o recurso, mas não pode fazer a ação; `INVALID_ORIGIN`: requisição de escrita vinda de outra origem.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "NO_TEAM",
+                                "FORBIDDEN",
+                                "INVALID_ORIGIN"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND`: não existe, ou a pessoa não pode saber que existe.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "NOT_FOUND"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`RATE_LIMITED`: muitas tentativas; ver `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até poder tentar de novo.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "RATE_LIMITED"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR`: falha interna, sem detalhes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "INTERNAL_ERROR"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -21744,7 +22332,7 @@
       },
       "StatusFunction": {
         "type": "string",
-        "description": "Função fixa do status (FLX-15): Aguardando aprovação, Recusada, A fazer, Iniciada, Concluída e Cancelada. Regras usam a função, nunca o nome.",
+        "description": "Função fixa do status (FLX-15): Aguardando aprovação, Recusado, A fazer, Iniciado, Concluído e Cancelado. Regras usam a função, nunca o nome.",
         "enum": [
           "pending_approval",
           "rejected",
@@ -21797,8 +22385,7 @@
       },
       "Description": {
         "type": "string",
-        "description": "Markdown com os três rótulos preenchidos: `Contexto:`, `O que fazer:` e `Como validar:` (TAR-08, TAR-10). Sem HTML. Imagens usam o endereço devolvido por `POST /files/images`.",
-        "minLength": 1,
+        "description": "Markdown com os rótulos do tipo preenchidos (TAR-08, TAR-10). Em Ajuste, o texto é livre e pode ficar vazio (TAR-25). Sem HTML. Imagens usam o endereço devolvido por `POST /files/images`.",
         "maxLength": 20000
       },
       "PullRequestUrls": {
@@ -24711,6 +25298,91 @@
           "INVALID_CODE",
           "RATE_LIMITED",
           "INTERNAL_ERROR"
+        ]
+      },
+      "AccessKey": {
+        "type": "object",
+        "description": "Chave pessoal para o Claude usar o Looma. O valor dela nunca volta.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Como a pessoa chamou a chave.",
+            "maxLength": 40
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastUsedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "`null` quando nunca foi usada."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt",
+          "lastUsedAt"
+        ]
+      },
+      "AccessKeyInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "NewAccessKey": {
+        "type": "object",
+        "description": "Resposta da criação, a única que mostra a chave.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Como a pessoa chamou a chave.",
+            "maxLength": 40
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastUsedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "`null` quando nunca foi usada."
+          },
+          "token": {
+            "type": "string",
+            "description": "Mostrar uma vez e não guardar."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt",
+          "lastUsedAt",
+          "token"
         ]
       }
     }

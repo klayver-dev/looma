@@ -1,7 +1,6 @@
 "use client";
 
-import { GitPullRequestIcon, HashIcon, MessageCircleIcon } from "lucide-react";
-
+import { GithubLogo, SlackLogo } from "@/components/settings/brand-logos";
 import { Tag } from "@/components/ui/chip";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -10,30 +9,24 @@ const INTEGRATIONS = [
   {
     name: "GitHub",
     description: "Mostrar no Looma se a PR foi aprovada.",
-    icon: GitPullRequestIcon,
-    color: "bg-[#2f6feb]",
-  },
-  {
-    name: "WhatsApp",
-    description: "Receber avisos e confirmar a conta.",
-    icon: MessageCircleIcon,
-    color: "bg-[#1f9d55]",
+    logo: GithubLogo,
+    color: "bg-[#24292f]",
   },
   {
     name: "Slack",
     description: "Publicar no canal cada tarefa finalizada.",
-    icon: HashIcon,
-    color: "bg-[#8e44ad]",
+    logo: SlackLogo,
+    color: "bg-[#4a154b]",
   },
 ] as const;
 
 const nothing = () => {};
 
-/** O que o Looma vai conectar. Na primeira versão, nada conecta (CFG-10). */
+/** O que o Looma ainda vai conectar (CFG-10). */
 export function IntegrationsList() {
   return (
     <ul>
-      {INTEGRATIONS.map(({ name, description, icon: Icon, color }) => (
+      {INTEGRATIONS.map(({ name, description, logo: Logo, color }) => (
         <li
           key={name}
           className="grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3.5 border-b border-line py-4"
@@ -44,7 +37,7 @@ export function IntegrationsList() {
               color,
             )}
           >
-            <Icon aria-hidden strokeWidth={1.7} className="size-5" />
+            <Logo className="size-[22px]" />
           </span>
           <div className="min-w-0">
             <span className="flex flex-wrap items-center gap-2">
